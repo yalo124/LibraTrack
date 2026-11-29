@@ -182,6 +182,16 @@ namespace LibraTrack.Migrations
                             IsDeleted = false,
                             IsFeatured = true,
                             Title = "Komi Can't Communicate"
+                        },
+                        new
+                        {
+                            BookId = 103,
+                            Author = "Boisy G. Pitre",
+                            CategoryId = 1,
+                            ISBN = "978-0-134-04470-5",
+                            IsDeleted = false,
+                            IsFeatured = true,
+                            Title = "Swift for Beginners"
                         });
                 });
 
@@ -253,6 +263,15 @@ namespace LibraTrack.Migrations
                             Branch = "Main",
                             IsDeleted = false,
                             Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 103,
+                            Barcode = "LIB-0006",
+                            BookId = 103,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 1
                         });
                 });
 
