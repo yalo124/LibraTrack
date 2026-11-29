@@ -396,6 +396,9 @@ namespace LibraTrack.Migrations
                     b.Property<int>("BookId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("CopyId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("ExpiryDate")
                         .HasColumnType("datetime2");
 
@@ -415,6 +418,8 @@ namespace LibraTrack.Migrations
                     b.HasKey("ReservationId");
 
                     b.HasIndex("BookId");
+
+                    b.HasIndex("CopyId");
 
                     b.HasIndex("UserId");
 
@@ -622,6 +627,10 @@ namespace LibraTrack.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("LibraTrack.Models.BookCopy", "Copy")
+                        .WithMany()
+                        .HasForeignKey("CopyId");
+
                     b.HasOne("LibraTrack.Models.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
@@ -629,6 +638,8 @@ namespace LibraTrack.Migrations
                         .IsRequired();
 
                     b.Navigation("Book");
+
+                    b.Navigation("Copy");
 
                     b.Navigation("User");
                 });

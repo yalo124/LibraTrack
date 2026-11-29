@@ -27,4 +27,7 @@ public class Reservation
 
     public string UserId { get; set; } = "";
     public ApplicationUser? User { get; set; }
+
+    public int? CopyId { get; set; }
+    public BookCopy? Copy { get; set; }
 }
