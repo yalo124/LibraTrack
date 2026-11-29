@@ -218,6 +218,11 @@ namespace LibraTrack.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -286,10 +291,7 @@ namespace LibraTrack.Migrations
                     b.Property<DateTime>("BorrowDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("CopyId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Copy_Id")
+                    b.Property<int>("CopyId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("DueDate")
@@ -589,7 +591,9 @@ namespace LibraTrack.Migrations
                 {
                     b.HasOne("LibraTrack.Models.BookCopy", "Copy")
                         .WithMany()
-                        .HasForeignKey("CopyId");
+                        .HasForeignKey("CopyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("LibraTrack.Models.ApplicationUser", "ProcessedBy")
                         .WithMany()

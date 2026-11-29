@@ -4,6 +4,7 @@ using LibraTrack.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace LibraTrack.Controllers;
 
@@ -51,6 +52,25 @@ public class CatalogController : Controller
             .FirstOrDefaultAsync(b => b.BookId == id && !b.IsDeleted);
 
         if (book == null) return NotFound();
+
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            var active = new[] { ReservationStatus.Pending, ReservationStatus.Approved, ReservationStatus.OnHold };
+
+            // The logged-in user's own live reservation or waitlist spot for this book (or null)
+            var mine = await _db.Reservations.AsNoTracking()
+                .FirstOrDefaultAsync(r => r.UserId == userId && r.BookId == book.BookId && active.Contains(r.Status));
+            ViewBag.MyReservation = mine;
+
+            // Waiting people who joined earlier, plus one = this user's place in line
+            if (mine?.Status == ReservationStatus.Pending)
+            {
+                var joinedAt = mine.ReservedDate;
+                ViewBag.MyPosition = await _db.Reservations.CountAsync(r =>
+                    r.BookId == book.BookId && r.Status == ReservationStatus.Pending && r.ReservedDate < joinedAt) + 1;
+            }
+        }
 
         return View(book);
     }

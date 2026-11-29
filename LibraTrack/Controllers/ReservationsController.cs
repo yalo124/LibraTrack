@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using LibraTrack.Data;
 using LibraTrack.Models;
-using Microsoft.IdentityModel.Tokens;
 
 namespace LibraTrack.Controllers;
 
@@ -37,6 +36,11 @@ public class ReservationsController : Controller
         var error = await CheckEligibilityAsync(userId, bookId);
         if (error != null) { return Fail(bookId, error); }
 
+        if(await _context.Reservations.AnyAsync(r => r.BookId == bookId && r.Status == ReservationStatus.Pending))
+        {
+            return Fail(bookId, "Other people are already waiting for this book. Please join the waitlist");
+        }
+
 
         var copy = await _context.BookCopies.Where(c => c.BookId == bookId && !c.IsDeleted && c.Status == CopyStatus.Available).OrderBy(c => c.Branch).ThenBy(C => C.CopyId).FirstOrDefaultAsync();
 
@@ -61,11 +65,15 @@ public class ReservationsController : Controller
         {
             UserId = userId,
             Type = Notification_Type.Reservation,
-            Message = $"Your reservation for \"{book.Title}\" is approved. Please pick it up by at {copy.Branch ?? "the library"}{DateTime.Now.AddDays(PickupDays):MM d}.",
+            Message = $"Your reservation for \"{book.Title}\" is approved. Please pick it up at {copy.Branch ?? "the library"} by {DateTime.Now.AddDays(PickupDays):MMM d}.",
             CreatedDate = DateTime.Now
         });
 
-        await _context.SaveChangesAsync();
+        try { await _context.SaveChangesAsync(); 
+        } catch (DbUpdateConcurrencyException)
+        {
+            return Fail(bookId, "Someone just reserved the last copy. Please try again");
+        }
 
         TempData["Success"] = "Reservation approved. Check your notifications.";
         return RedirectToAction("Details", "Catalog", new { id = bookId });
@@ -90,9 +98,11 @@ public class ReservationsController : Controller
         {
             return Fail(bookId, "This book has no copies, so there is nothing to wait for.");
         }
-        if(copies.Any(c => c.Status == CopyStatus.Available))
+
+        bool userWaiting = await _context.Reservations.AnyAsync(r => r.BookId == bookId && r.Status == ReservationStatus.Pending);
+        if(!userWaiting && copies.Any(c => c.Status == CopyStatus.Available))
         {
-            return Fail(bookId, "A copy is available right now. Please reserve it instead.");
+            return Fail(bookId, "A copy is available right now.");
         }
 
         int position = await _context.Reservations.CountAsync(r => r.BookId == bookId && r.Status == ReservationStatus.Pending) + 1;
@@ -101,7 +111,7 @@ public class ReservationsController : Controller
         {
             BookId = bookId,
             UserId = userId,
-            Status = ReservationStatus.Approved,
+            Status = ReservationStatus.Pending,
             ReservedDate = DateTime.Now,
             QueuePosition = position
         });
@@ -126,7 +136,7 @@ public class ReservationsController : Controller
 
         if (await _context.Reservations.AnyAsync(r => r.UserId == userId && r.BookId == bookId && active.Contains(r.Status)))
         {
-            return "You alreade have an active reservation for this book."; // eligibility check if the user reserve the same book
+            return "You already have an active reservation for this book."; // eligibility check if the user reserve the same book
         }
 
         if (await _context.Borrowings.AnyAsync(b => b.UserId == userId && b.ReturnDate == null && b.Copy!.BookId == bookId))

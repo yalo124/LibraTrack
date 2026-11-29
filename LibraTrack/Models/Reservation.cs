@@ -10,7 +10,7 @@ public enum ReservationStatus
     OnHold, // copy is held for this user until expiryDate
     Completed, 
     Cancelled, 
-    Expiried // hold ran out
+    Expired // hold ran out
 }
 public class Reservation
 {

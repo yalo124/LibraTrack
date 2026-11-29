@@ -10,7 +10,7 @@ public class Borrowing
     public DateTime BorrowDate { get; set; } = DateTime.Now;
     public DateTime DueDate { get; set; }
     public DateTime? ReturnDate { get; set; }
-    public int Copy_Id { get; set; } //fr key
+    public int CopyId { get; set; } //fr key
     public BookCopy? Copy { get; set; }
     public string UserId { get; set; } = "";
     public ApplicationUser? User { get; set; }
