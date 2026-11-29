@@ -167,11 +167,31 @@ namespace LibraTrack.Migrations
                         {
                             BookId = 2,
                             Author = "Mark Lutz",
-                            CategoryId = 2,
-                            ISBN = "978-0-596-15808-8",
+                            CategoryId = 1,
+                            ISBN = "978059615808",
                             IsDeleted = false,
                             IsFeatured = true,
                             Title = "Pyhton Pocket"
+                        },
+                        new
+                        {
+                            BookId = 101,
+                            Author = " Tomohito Oda",
+                            CategoryId = 2,
+                            ISBN = "978059615825",
+                            IsDeleted = false,
+                            IsFeatured = true,
+                            Title = "Komi Can't Communicate"
+                        },
+                        new
+                        {
+                            BookId = 103,
+                            Author = "Boisy G. Pitre",
+                            CategoryId = 1,
+                            ISBN = "978-0-134-04470-5",
+                            IsDeleted = false,
+                            IsFeatured = true,
+                            Title = "Swift for Beginners"
                         });
                 });
 
@@ -234,6 +254,24 @@ namespace LibraTrack.Migrations
                             Branch = "Main",
                             IsDeleted = false,
                             Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 101,
+                            Barcode = "LIB-0004",
+                            BookId = 101,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 103,
+                            Barcode = "LIB-0006",
+                            BookId = 103,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 1
                         });
                 });
 
@@ -309,8 +347,8 @@ namespace LibraTrack.Migrations
                         new
                         {
                             CategoryId = 2,
-                            Description = "Software and coding books",
-                            Name = "Programming"
+                            Description = "Japanase Comic",
+                            Name = "Manga"
                         });
                 });
 
