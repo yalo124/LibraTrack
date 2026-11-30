@@ -10,7 +10,7 @@ public enum ReservationStatus
     OnHold, // copy is held for this user until expiryDate
     Completed, 
     Cancelled, 
-    Expiried // hold ran out
+    Expired // hold ran out
 }
 public class Reservation
 {
@@ -27,4 +27,7 @@ public class Reservation
 
     public string UserId { get; set; } = "";
     public ApplicationUser? User { get; set; }
+
+    public int? CopyId { get; set; }
+    public BookCopy? Copy { get; set; }
 }

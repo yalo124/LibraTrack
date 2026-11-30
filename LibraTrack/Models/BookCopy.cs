@@ -19,4 +19,7 @@ public class BookCopy
     public bool IsDeleted { get; set; }
     public int BookId { get; set; }// foreign key
     public Book? Book { get; set; }
+
+    [Timestamp]
+    public byte[]? RowVersion { get; set; } // SQL Server changes it on every update, so EF can tell if someone else changed the row first
 }
