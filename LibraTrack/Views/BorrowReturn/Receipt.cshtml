@@ -1,0 +1,48 @@
+﻿@model LibraTrack.Models.ReceiptViewModel
+@{
+    ViewData["Title"] = Model.IsReturned ? "Return receipt" : "Borrow receipt";
+}
+
+@* Return() sets TempData["Info"] when it puts a copy on hold for the next user *@
+@if (TempData["Info"] != null)
+{
+    <div class="alert alert-info">@TempData["Info"]</div>
+}
+
+<div class="card mx-auto" style="max-width: 480px;">
+    <div class="card-header text-center">
+        <h1 class="h5 mb-0">@ViewData["Title"]</h1>
+    </div>
+    <div class="card-body">
+        <table class="table table-borderless table-sm mb-3">
+            <tr><th scope="row">Receipt #</th><td>@Model.BorrowingId</td></tr>
+            <tr><th scope="row">Borrower</th><td>@Model.BorrowerName (@Model.SchoolId)</td></tr>
+            <tr><th scope="row">Book</th><td>@Model.BookTitle</td></tr>
+            <tr><th scope="row">Barcode</th><td>@Model.Barcode</td></tr>
+            <tr><th scope="row">Borrowed</th><td>@Model.BorrowDate.ToString("MMM d, yyyy h:mm tt")</td></tr>
+            <tr><th scope="row">Due</th><td>@Model.DueDate.ToString("MMM d, yyyy")</td></tr>
+            @if (Model.IsReturned)
+            {
+                <tr><th scope="row">Returned</th><td>@Model.ReturnDate!.Value.ToString("MMM d, yyyy h:mm tt")</td></tr>
+            }
+        </table>
+
+        @* Red when late, green when on time (same colours as the reminder rule in your proposal) *@
+        @if (Model.DaysOverdue > 0)
+        {
+            <div class="alert alert-danger mb-0">
+                @(Model.IsReturned ? "Returned" : "Overdue by") @Model.DaysOverdue day(s) @(Model.IsReturned ? "late." : ".")
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-success mb-0">
+                @(Model.IsReturned ? "Returned on time." : "On time. Please return by the due date.")
+            </div>
+        }
+    </div>
+    <div class="card-footer d-flex gap-2 d-print-none">
+        <button type="button" class="btn btn-outline-secondary" onclick="window.print()">Print</button>
+        <a class="btn btn-primary ms-auto" asp-action="Index">Back to Borrow / Return</a>
+    </div>
+</div>

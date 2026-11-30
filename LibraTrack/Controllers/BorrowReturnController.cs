@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace LibraTrack.Controllers;
 
 [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
-public class CirculationController : Controller
+public class BorrowReturnController : Controller
 {
     // Borrowing rules per borrower type
     private const int StudentLoanDays = 7;
@@ -21,7 +21,7 @@ public class CirculationController : Controller
 
     private readonly ApplicationDbContext _db;
     private readonly UserManager<ApplicationUser> _users;   // already registered by AddDefaultIdentity
-    public CirculationController(ApplicationDbContext db, UserManager<ApplicationUser> users)
+    public BorrowReturnController(ApplicationDbContext db, UserManager<ApplicationUser> users)
     {
         _db = db;
         _users = users;
