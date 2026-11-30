@@ -52,7 +52,6 @@
 
     if (mine == null)
     {
-        <!-- No reservation yet: show the button as before -->
         <form asp-controller="Reservations" asp-action="@(hasFree ? "Reserve" : "JoinWaitList")" method="post" class="d-inline">
             <input type="hidden" name="bookId" value="@Model.BookId" />
             <button type="submit" class="btn btn-primary">@(hasFree ? "Reserve" : "Join waitlist")</button>
@@ -66,6 +65,12 @@
     {
         <span class="badge bg-success fs-6 me-2">Reserved for you. Pick up by @mine.ExpiryDate?.ToString("MMM d")</span>
     }
+}
+else
+{
+    <!-- Guest: send to Login, and return to this page afterwards -->
+    <a class="btn btn-outline-primary" asp-area="Identity" asp-page="/Account/Login"
+       asp-route-returnUrl="@Context.Request.Path">Log in to reserve</a>
 }
 
 <a asp-action="Index" class="btn btn-secondary">Back to catalog</a>
