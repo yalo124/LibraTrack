@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Borrow / Return";
+}
+
+<h1 class="h3 mb-3">Borrow / Return</h1>
+
+@* The controller's Fail() puts its message in TempData["Error"] and redirects here *@
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="row g-4">
+    <!-- BORROW: needs the borrower's ID and the copy barcode -->
+    <div class="col-12 col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-semibold">Borrow a book</div>
+            <div class="card-body">
+                @* asp-action makes the form post to BorrowReturn/Borrow and adds the anti-forgery token *@
+                <form asp-action="Borrow" method="post">
+                    <div class="mb-3">
+                        <label for="schoolId" class="form-label">Borrower ID</label>
+                        <input id="schoolId" name="schoolId" class="form-control" required maxlength="30" autocomplete="off" />
+                        <div class="form-text">
+                            Not sure of the ID? Use <a asp-controller="QuickSearch" asp-action="Index">Quick Search</a>.
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="borrowBarcode" class="form-label">Copy barcode</label>
+                        <input id="borrowBarcode" name="barcode" class="form-control" required maxlength="50"
+                               placeholder="e.g. LIB-0001" autocomplete="off" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Borrow</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- RETURN: only the copy barcode is needed -->
+    <div class="col-12 col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-semibold">Return a book</div>
+            <div class="card-body">
+                <form asp-action="Return" method="post">
+                    <div class="mb-3">
+                        <label for="returnBarcode" class="form-label">Copy barcode</label>
+                        <input id="returnBarcode" name="barcode" class="form-control" required maxlength="50"
+                               placeholder="e.g. LIB-0001" autocomplete="off" />
+                    </div>
+                    <button type="submit" class="btn btn-success">Return</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
