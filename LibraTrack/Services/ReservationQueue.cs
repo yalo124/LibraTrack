@@ -30,6 +30,14 @@ public class ReservationQueue
         next.CopyId = copy.CopyId;
         next.ExpiryDate = DateTime.Now.AddDays(PickupDays);
 
+        // NEW: fix the queue numbers
+        next.QueuePosition = null;   // this person is no longer waiting
+        var behind = await _context.Reservations
+            .Where(r => r.BookId == copy.BookId && r.Status == ReservationStatus.Pending
+                     && r.ReservationId != next.ReservationId)
+            .ToListAsync();
+        foreach (var p in behind) p.QueuePosition--;   // everyone behind moves up one
+
         _context.Notifications.Add(new Notification
         {
             UserId = next.UserId,

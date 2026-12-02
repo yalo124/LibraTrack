@@ -1,6 +1,7 @@
 ﻿using System.Security.Claims;
 using LibraTrack.Data;
 using LibraTrack.Models;
+using LibraTrack.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -16,16 +17,15 @@ public class BorrowReturnController : Controller
     private const int FacultyLoanDays = 14;
     private const int StudentMaxBorrowings = 3;
     private const int FacultyMaxBorrowings = 5;
-    private const int LoanDays = 14;            // loan period
-    private const int PickupDays = 3;           // same value as ReservationsController
+
 
     private readonly ApplicationDbContext _db;
     private readonly UserManager<ApplicationUser> _users;   // already registered by AddDefaultIdentity
-    public BorrowReturnController(ApplicationDbContext db, UserManager<ApplicationUser> users)
-    {
-        _db = db;
-        _users = users;
-    }
+    private readonly ReservationQueue _queue;
+
+    public BorrowReturnController(ApplicationDbContext db, UserManager<ApplicationUser> users,
+                                  ReservationQueue queue)
+    { _db = db; _users = users; _queue = queue; }
 
     private IActionResult Fail(string message)
     {
@@ -121,43 +121,13 @@ public class BorrowReturnController : Controller
             .FirstOrDefaultAsync(b => b.Copy!.Barcode == barcode && b.ReturnDate == null);
         if (borrowing == null) return Fail("This copy is not currently borrowed.");
 
-        var now = DateTime.Now;
-        var copy = borrowing.Copy!;
+    
+        borrowing.ReturnDate = DateTime.Now;
+        await _queue.PassCopyOnAsync(borrowing.Copy!);   // Available, or OnHold + notification for the next user
 
-        // 2) Close the borrow and free the copy
-        borrowing.ReturnDate = now;
-        copy.Status = CopyStatus.Available;
-
-        // 3) Active reservation? Oldest waiting person for this book goes first
-        var next = await _db.Reservations
-            .Where(r => r.BookId == copy.BookId && r.Status == ReservationStatus.Pending)
-            .OrderBy(r => r.QueuePosition).ThenBy(r => r.ReservedDate)
-            .FirstOrDefaultAsync();
-
-        if (next != null)
-        {
-            // Hold this very copy for them and notify (in-app only)
-            copy.Status = CopyStatus.Reserved;
-            next.Status = ReservationStatus.OnHold;
-            next.CopyId = copy.CopyId;
-            next.ExpiryDate = now.AddDays(PickupDays);
-            next.QueuePosition = null;
-
-            // Everyone behind them moves up one place in line
-            var others = await _db.Reservations.Where(r => r.BookId == copy.BookId &&
-                r.Status == ReservationStatus.Pending && r.ReservationId != next.ReservationId).ToListAsync();
-            foreach (var r in others) r.QueuePosition--;
-
-            _db.Notifications.Add(new Notification
-            {
-                UserId = next.UserId,
-                Type = Notification_Type.Reservation,
-                Message = $"\"{copy.Book!.Title}\" is ready for you at {copy.Branch ?? "the library"}. " +
-                          $"We will hold it until {next.ExpiryDate:MMM d}.",
-                CreatedDate = now
-            });
+        if (borrowing.Copy!.Status == CopyStatus.Reserved)
             TempData["Info"] = "A reservation was waiting. The copy is now on hold for the next user.";
-        }
+        
 
         try
         {
