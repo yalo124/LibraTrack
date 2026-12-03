@@ -1,0 +1,42 @@
+﻿@model List<LibraTrack.Models.Notification>
+@{
+    ViewData["Title"] = "Reminders";
+    var newIds = (HashSet<int>)ViewBag.NewIds;
+}
+
+<h1 class="h3 mb-3">Reminders</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">You have no notifications.</div>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var n in Model)
+        {
+            var isOverdue = n.Type == LibraTrack.Models.Notification_Type.Overdue;
+            var isReminder = n.Type == LibraTrack.Models.Notification_Type.Reminder;
+
+            <!-- Red row for overdue, green row for due soon, plain row for reservation notices -->
+            <div class="list-group-item @(isOverdue ? "list-group-item-danger" : isReminder ? "list-group-item-success" : "")">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <span class="badge @(isOverdue ? "bg-danger" : isReminder ? "bg-success" : "bg-secondary") me-2">
+                            @(isOverdue ? "Overdue" : isReminder ? "Due soon" : "Reservation")
+                        </span>
+                        @if (newIds.Contains(n.NotificationId))
+                        {
+                            <span class="badge bg-warning text-dark me-2">New</span>
+                        }
+                        @n.Message
+                    </div>
+                    <small class="text-muted ms-3 text-nowrap">@n.CreatedDate.ToString("MMM d, h:mm tt")</small>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<!--vibe-coded. please work on this-->
+
