@@ -8,6 +8,11 @@
 <ul class="navbar-nav">
 @if (SignInManager.IsSignedIn(User))
 {
+    //part neto yung sa notification bell
+    <li class="nav-item">
+        @await Component.InvokeAsync("NotificationBell")
+    </li>
+    <!---->
     <li class="nav-item">
         <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @(me?.FullName ?? User.Identity?.Name)!</a>
     </li>
@@ -16,6 +21,7 @@
             <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
         </form>
     </li>
+
 }
 else
 {
