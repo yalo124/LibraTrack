@@ -8,9 +8,14 @@ namespace LibraTrack.Controllers
     {
         public IActionResult Index()
         {
-            return View();
+            return View("LibraTrack");
         }
 
+        public IActionResult LibraTrack()
+        {
+            return View();
+        }
+        
         public IActionResult Privacy()
         {
             return View();

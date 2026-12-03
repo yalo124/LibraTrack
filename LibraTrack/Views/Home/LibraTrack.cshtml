@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraTrack | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home">
+            <img class="nav-logo" src="~/images/logo.jpeg" alt="LibraTrack logo">
+        </a>
+        <form class="search-box" onsubmit="return false">
+            <span class="search-icon"></span>
+            <input type="search" placeholder="search" aria-label="Search">
+        </form>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#explore">EXPLORE</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#services">SERVICES</a></li>
+                <li><a href="#account">ACCOUNT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <main class="home">
+        <section class="page-title" id="home">
+            <h1>LibraTrack: A Library Book Borrowing and Reservation System</h1>
+        </section>
+
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <h2>ABOUT US</h2>
+                <p>Welcome to LibraTrack, a digital library management platform designed to make borrowing, reserving, and returning books easier and more convenient for students.</p>
+                <p>LibraTrack provides students with an accessible way to explore the library's collection without the need for unnecessary physical visits or long waiting times.</p>
+                <p>Through our system, users can browse available books, check their borrowing status, reserve titles, and manage their library transactions in one convenient platform.</p>
+                <p>We believe that access to knowledge should be simple, organized, and accessible to everyone. With LibraTrack, we aim to bridge traditional library services with modern technology, creating a more efficient and student-friendly library experience.</p>
+                <p class="tagline">LibraTrack — Track Your Books, Discover Knowledge.</p>
+            </div>
+        </section>
+
+        <section class="info-section" id="explore">
+            <img class="watermark" src="images/logo.jpeg" alt="">
+
+            <div class="mission-vision reveal">
+                <article id="mission">
+                    <span class="mission-icon" aria-hidden="true">🎯</span>
+                    <h3>Our Mission</h3>
+                    <p>To simplify library transactions by providing an accessible and efficient digital platform for book borrowing, reservations, and returns.</p>
+                </article>
+                <article id="vision">
+                    <span class="mission-icon" aria-hidden="true">🔭</span>
+                    <h3>Our Vision</h3>
+                    <p>To create a smarter, more connected library environment where students can access information and learning resources with ease.</p>
+                </article>
+            </div>
+
+            <div class="features reveal" id="services">
+                <h2>What you can do?</h2>
+                <p class="features-intro">Everything you need for your library, in one place.</p>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">📚</span>
+                        <h3>Browse Books</h3>
+                        <p>Discover and explore the library's collection of academic books and learning materials.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">🔖</span>
+                        <h3>Reserve Books</h3>
+                        <p>Reserve available titles ahead of time for a more convenient library experience.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">🔄</span>
+                        <h3>Borrow &amp; Return</h3>
+                        <p>Keep track of your borrowed books and stay informed about your transactions.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">📊</span>
+                        <h3>Track Transactions</h3>
+                        <p>Monitor your reservations, borrowing history, and book return status.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="get-started" id="account">
+            <h2>Get Started with LIBRATRACK</h2>
+            <div class="account-buttons">
+                <a class="btn btn-light" href="#login">LOG IN</a>
+                <a class="btn btn-light" href="#signup">SIGN UP</a>
+            </div>
+            <img class="footer-logo" src="images/logo(white).jpeg" alt="LibraTrack logo">
+        </section>
+    </main>
+
+    <!-- LOG IN -->
+    <main class="auth-page" id="login">
+        <section class="auth-panel">
+            <div class="avatar"></div>
+            <h1>USER LOG IN</h1>
+            <p class="subtitle">Welcome back! Please log in to continue.</p>
+            <form class="auth-form" onsubmit="window.location.hash='dashboard'; return false">
+                <input class="field" type="text" name="username" placeholder="USERNAME" aria-label="Username" autocomplete="username" required>
+                <input class="field" type="password" name="password" placeholder="PASSWORD" aria-label="Password" autocomplete="current-password" required>
+                <label class="remember"><input type="checkbox" name="remember"> Remember Me</label>
+                <button class="btn" type="submit">LOG IN</button>
+                <p class="switch">No account yet? <a href="#signup">Sign up</a></p>
+            </form>
+        </section>
+        <div class="auth-art" aria-hidden="true">
+            <div class="stripe"></div>
+            <div class="shape"></div>
+            <img class="art-logo" src="images/logo(white).jpeg" alt="">
+        </div>
+    </main>
+
+    <!-- SIGN UP -->
+    <main class="auth-page" id="signup">
+        <section class="auth-panel">
+            <div class="avatar"></div>
+            <h1>USER SIGN UP</h1>
+            <p class="subtitle">Create your account to start borrowing.</p>
+            <form class="auth-form" onsubmit="window.location.hash='dashboard'; return false">
+                <input class="field" type="email" name="email" placeholder="EMAIL" aria-label="Email" autocomplete="email" required>
+                <select class="field" name="role" aria-label="I am a" required>
+                    <option value="" disabled selected>I AM A...</option>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+                <input class="field" type="text" name="student_id" placeholder="STUDENT ID" aria-label="Student ID" required>
+                <input class="field" type="password" name="password" placeholder="PASSWORD" aria-label="Password" autocomplete="new-password" required>
+                <label class="remember"><input type="checkbox" name="remember"> Remember Me</label>
+                <button class="btn" type="submit">SIGN UP</button>
+                <a class="guest-btn" href="#home">Continue as Guest</a>
+                <p class="switch">Already have an account? <a href="#login">Log in</a></p>
+            </form>
+        </section>
+        <div class="auth-art" aria-hidden="true">
+            <div class="stripe"></div>
+            <div class="shape"></div>
+            <img class="art-logo" src="images/logo(white).jpeg" alt="">
+        </div>
+    </main>
+
+    <!-- STUDENT ACCOUNT -->
+    <div class="account-area">
+        <header class="topbar">
+            <a href="#dashboard"><img src="images/logo(white).jpeg" alt="LibraTrack"></a>
+            <a class="account" href="#profile"><span class="user-icon small"></span> Student Account</a>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="user-icon"></div>
+                <h2>Student Name</h2>
+                <p>Student Number</p>
+                <nav>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#profile">My Profile</a>
+                    <a href="#borrowed">My Borrowed Books</a>
+                    <a href="#reservations">My Reservations</a>
+                    <a href="#history">History</a>
+                    <a href="#settings">Settings</a>
+                </nav>
+                <a class="signout" href="#home">Sign Out</a>
+            </aside>
+
+            <div class="content">
+                <!-- DASHBOARD -->
+                <section class="panel" id="dashboard">
+                    <h1>Hi, Name!</h1>
+                    <p class="intro">Here's an overview of your library activities.</p>
+                    <div class="stats">
+                        <a class="stat" href="#borrowed"><span>📖</span><strong>00</strong>Borrowed Books</a>
+                        <a class="stat" href="#reservations"><span>🔖</span><strong>00</strong>Active Reservations</a>
+                        <a class="stat" href="#reservations"><span>⏳</span><strong>00</strong>Pending Reservations</a>
+                    </div>
+                    <h3>Recent Reservations</h3>
+                    <div class="empty">Empty</div>
+                    <h3>Recent Library Activities</h3>
+                    <div class="empty">Empty</div>
+                    <h3>Quick Access</h3>
+                    <a class="btn wide" href="#catalog">+ Browse Books</a>
+                </section>
+
+                <!-- BOOK CATALOG -->
+                <section class="panel" id="catalog">
+                    <h1>Book Catalog</h1>
+                    <p class="intro">Browse the library's collection.</p>
+                    <input class="input" type="search" placeholder="Search by title or author" aria-label="Search books">
+                    <div class="empty">Empty</div>
+                </section>
+
+                <!-- MY PROFILE -->
+                <section class="panel" id="profile">
+                    <h1>My Profile</h1>
+                    <p class="intro">Your student information.</p>
+                    <dl class="card info">
+                        <div><dt>Full Name</dt><dd>—</dd></div>
+                        <div><dt>Student Number</dt><dd>—</dd></div>
+                        <div><dt>Email Address</dt><dd>—</dd></div>
+                        <div><dt>College / Department</dt><dd>—</dd></div>
+                        <div><dt>Program</dt><dd>—</dd></div>
+                        <div><dt>Year and Section</dt><dd>—</dd></div>
+                    </dl>
+                    <a class="btn" href="#edit">Edit Profile</a>
+                </section>
+
+                <!-- EDIT PROFILE -->
+                <section class="panel" id="edit">
+                    <h1>Edit Profile</h1>
+                    <p class="intro">Name and student number can only be changed by the library.</p>
+                    <form class="card dash-form" onsubmit="return false">
+                        <label>Full Name <input class="input" type="text" placeholder="Student Name" disabled></label>
+                        <label>Student Number <input class="input" type="text" placeholder="Student Number" disabled></label>
+                        <label>Email Address <input class="input" type="email"></label>
+                        <label>College / Department <input class="input" type="text"></label>
+                        <label>Program <input class="input" type="text"></label>
+                        <label>Year and Section <input class="input" type="text"></label>
+                        <button class="btn" type="submit">Save Changes</button>
+                        <a class="btn outline" href="#profile">Cancel</a>
+                    </form>
+                </section>
+
+                <!-- BORROWED BOOKS -->
+                <section class="panel" id="borrowed">
+                    <h1>My Borrowed Books</h1>
+                    <p class="intro">Books you are currently borrowing.</p>
+                    <div class="notice">🔔 Overdue notifications: none</div>
+                    <div class="card table">
+                        <table>
+                            <tr><th>Book Title</th><th>Borrow Date</th><th>Due Date</th><th>Status</th></tr>
+                            <tr><td colspan="4">Empty</td></tr>
+                        </table>
+                    </div>
+                    <p class="legend"><span class="tag blue">Borrowed</span><span class="tag green">Returned</span><span class="tag red">Overdue</span></p>
+                </section>
+
+                <!-- RESERVATIONS -->
+                <section class="panel" id="reservations">
+                    <h1>My Reservations</h1>
+                    <p class="intro">Monitor your reservation requests.</p>
+                    <div class="empty">Empty</div>
+                    <h3>Status Guide</h3>
+                    <ul class="card guide">
+                        <li><span class="tag yellow">Pending</span> Waiting for librarian approval</li>
+                        <li><span class="tag green">Confirmed</span> Ready for pickup</li>
+                        <li><span class="tag red">Cancelled</span> Reservation cancelled</li>
+                    </ul>
+                </section>
+
+                <!-- HISTORY -->
+                <section class="panel" id="history">
+                    <h1>Borrowing History</h1>
+                    <p class="intro">Books you have borrowed and returned.</p>
+                    <div class="card table">
+                        <table>
+                            <tr><th>Book Title</th><th>Borrow Date</th><th>Return Date</th><th>Status</th></tr>
+                            <tr><td colspan="4">Empty</td></tr>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SETTINGS -->
+                <section class="panel" id="settings">
+                    <h1>Account Settings</h1>
+                    <p class="intro">Manage your account.</p>
+                    <form class="card dash-form" onsubmit="return false">
+                        <h3>Change Password</h3>
+                        <label>Current Password <input class="input" type="password" required></label>
+                        <label>New Password <input class="input" type="password" minlength="8" required></label>
+                        <label>Confirm New Password <input class="input" type="password" minlength="8" required></label>
+                        <button class="btn" type="submit">Update Password</button>
+                    </form>
+                    <form class="card dash-form" onsubmit="return false">
+                        <h3>Update Email</h3>
+                        <label>New Email <input class="input" type="email" required></label>
+                        <button class="btn" type="submit">Update Email</button>
+                    </form>
+                    <div class="card dash-form">
+                        <h3>Notification Preferences</h3>
+                        <label class="check"><input type="checkbox" checked> Due date reminders</label>
+                        <label class="check"><input type="checkbox" checked> Reservation updates</label>
+                        <label class="check"><input type="checkbox" checked> Overdue alerts</label>
+                    </div>
+                    <a class="btn" href="#home">Log Out</a>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 LibraTrack. All Rights Reserved.</p>
+        <p>Polytechnic University of the Philippines - Sta. Mesa</p>
+    </footer>
+
+</body>
+</html>
