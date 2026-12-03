@@ -21,6 +21,8 @@ public class ExpiredHold : BackgroundService
                 using var scope = _scopeFactory.CreateScope();
                 var queue = scope.ServiceProvider.GetRequiredService<ReservationQueue>();
                 await queue.ReleaseExpiredAsync();
+                var reminders = scope.ServiceProvider.GetRequiredService<ReminderService>();
+                await reminders.RunAsync();
             }
             catch (Exception ex)
             {
