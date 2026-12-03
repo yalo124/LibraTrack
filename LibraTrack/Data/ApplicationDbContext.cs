@@ -23,6 +23,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         base.OnModelCreating(builder);
 
+        builder.Entity<ApplicationUser>().HasIndex(u => u.SchoolId).IsUnique();
+
         builder.Entity<Category>().HasData(
             new Category { CategoryId = 1, Name = "Programming", Description = "Software and coding books" },
             new Category { CategoryId = 2, Name = "Manga", Description = "Japanase Comic" }
@@ -79,5 +81,14 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<Book>().HasIndex(b => b.Title);
         builder.Entity<Book>().HasIndex(b => b.Author);
         builder.Entity<Book>().HasIndex(b => b.ISBN);
+
+        builder.Entity<Borrowing>().HasIndex(b => new { b.UserId, b.ReturnDate });
+        builder.Entity<Borrowing>().HasIndex(b => new { b.ReturnDate, b.DueDate });
+        builder.Entity<Borrowing>().HasIndex(b => new { b.BorrowDate });
+
+        builder.Entity<Reservation>().HasIndex(r => new { r.Status, r.ExpiryDate });
+        builder.Entity<Reservation>().HasIndex(r => new { r.BookId, r.Status, r.ReservedDate });
+        builder.Entity<Reservation>().HasIndex(r => new { r.UserId, r.Status });
+
     }
 }
