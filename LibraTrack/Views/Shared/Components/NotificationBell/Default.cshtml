@@ -1,0 +1,10 @@
+﻿@model LibraTrack.ViewComponents.BellInfo
+
+<a class="nav-link text-dark" asp-controller="Reminders" asp-action="Index" title="Reminders">
+    🔔
+    @if (Model.Unread > 0)
+    {
+        <!-- Red when something is overdue, green otherwise. No badge when everything is read -->
+        <span class="badge rounded-pill @(Model.HasOverDue ? "bg-danger" : "bg-success")">@Model.Unread</span>
+    }
+</a>
