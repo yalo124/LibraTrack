@@ -70,6 +70,7 @@ namespace LibraTrack.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("SchoolId")
+                        .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
@@ -92,6 +93,9 @@ namespace LibraTrack.Migrations
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.HasIndex("SchoolId")
+                        .IsUnique();
 
                     b.ToTable("AspNetUsers", (string)null);
                 });
@@ -309,11 +313,15 @@ namespace LibraTrack.Migrations
 
                     b.HasKey("BorrowingId");
 
+                    b.HasIndex("BorrowDate");
+
                     b.HasIndex("CopyId");
 
                     b.HasIndex("ProcessedById");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("ReturnDate", "DueDate");
+
+                    b.HasIndex("UserId", "ReturnDate");
 
                     b.ToTable("Borrowings");
                 });
@@ -362,6 +370,9 @@ namespace LibraTrack.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("NotificationId"));
 
+                    b.Property<int?>("BorrowingId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
@@ -381,6 +392,8 @@ namespace LibraTrack.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("NotificationId");
+
+                    b.HasIndex("BorrowingId");
 
                     b.HasIndex("UserId");
 
@@ -419,11 +432,13 @@ namespace LibraTrack.Migrations
 
                     b.HasKey("ReservationId");
 
-                    b.HasIndex("BookId");
-
                     b.HasIndex("CopyId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("Status", "ExpiryDate");
+
+                    b.HasIndex("UserId", "Status");
+
+                    b.HasIndex("BookId", "Status", "ReservedDate");
 
                     b.ToTable("Reservations");
                 });
@@ -614,11 +629,17 @@ namespace LibraTrack.Migrations
 
             modelBuilder.Entity("LibraTrack.Models.Notification", b =>
                 {
+                    b.HasOne("LibraTrack.Models.Borrowing", "Borrowing")
+                        .WithMany()
+                        .HasForeignKey("BorrowingId");
+
                     b.HasOne("LibraTrack.Models.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Borrowing");
 
                     b.Navigation("User");
                 });

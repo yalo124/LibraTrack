@@ -2,6 +2,7 @@ using LibraTrack.Data;
 using LibraTrack.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using LibraTrack.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,10 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options => {
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<ReservationQueue>(); //added service 1
+builder.Services.AddScoped<ReminderService>();//added service 2
+builder.Services.AddHostedService<ExpiredHold>();//added service 3
+
 
 var app = builder.Build();
 

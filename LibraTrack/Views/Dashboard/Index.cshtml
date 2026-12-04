@@ -1,0 +1,126 @@
+﻿@model LibraTrack.ViewModels.DashboardViewModel
+@using LibraTrack.Models
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="h3 mb-3">Librarian Dashboard</h1>
+
+@if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Librarian))
+{
+    <a class="nav-link text-dark" asp-controller="QuickSearch" asp-action="Index">Quick Search</a>
+    <a class="nav-link text-dark" asp-area="" asp-controller="ManageCatalog" asp-action="Index">Manage Catalog</a>
+    <a class="nav-link text-dark" asp-area="" asp-controller="BorrowReturn" asp-action="Index">Checkout / Return</a>
+}
+<!---->
+<br>
+<!-- Tiles: three counts. The overdue tile is red when there is anything overdue -->
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+    <div class="col">
+        <div class="card text-bg-primary h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.BorrowedToday</div>
+                <div>Borrowed today</div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card @(Model.OverdueCount > 0 ? "text-bg-danger" : "text-bg-success") h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.OverdueCount</div>
+                <div>Overdue</div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card text-bg-warning h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.PendingPickups</div>
+                <div>Pending pickups</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5">Borrowed books</h2>
+@if (!Model.Borrowed.Any())
+{
+    <div class="alert alert-info">No books are currently borrowed.</div>
+}
+else
+{
+    <div class="table-responsive mb-4">
+        <table class="table table-sm align-middle">
+            <thead><tr><th>Borrower</th><th>ID</th><th>Book</th><th>Barcode</th><th>Branch</th><th>Borrowed</th><th>Due</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model.Borrowed)
+                {
+                    <tr class="@(r.DueDate < DateTime.Now ? "table-danger" : "")">
+                        <td>@r.BorrowerName</td>
+                        <td>@r.SchoolId</td>
+                        <td>@r.BookTitle</td>
+                        <td>@r.Barcode</td>
+                        <td>@(r.Branch ?? "-")</td>
+                        <td>@r.BorrowDate.ToString("MMM d")</td>
+                        <td>@r.DueDate.ToString("MMM d")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<h2 class="h5 text-danger">Overdue books</h2>
+@if (!Model.Overdue.Any())
+{
+    <div class="alert alert-success">No overdue books.</div>
+}
+else
+{
+    <div class="table-responsive mb-4">
+        <table class="table table-sm align-middle">
+            <thead><tr><th>Borrower</th><th>ID</th><th>Book</th><th>Barcode</th><th>Due</th><th>Days overdue</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model.Overdue)
+                {
+                    <tr class="table-danger">
+                        <td>@r.BorrowerName</td>
+                        <td>@r.SchoolId</td>
+                        <td>@r.BookTitle</td>
+                        <td>@r.Barcode</td>
+                        <td>@r.DueDate.ToString("MMM d")</td>
+                        <td><span class="badge bg-danger">@r.DaysOverdue</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<h2 class="h5">Pending pickups</h2>
+@if (!Model.PickUps.Any())
+{
+    <div class="alert alert-info">No pending pickups.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm align-middle">
+            <thead><tr><th>Borrower</th><th>ID</th><th>Book</th><th>Branch</th><th>Pick up by</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model.PickUps)
+                {
+                    <tr>
+                        <td>@r.BorrowerName</td>
+                        <td>@r.SchoolId</td>
+                        <td>@r.BookTitle</td>
+                        <td>@(r.Branch ?? "-")</td>
+                        <td>@(r.ExpiryDate?.ToString("MMM d, h:mm tt") ?? "-")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<!--Vibe-coded part->

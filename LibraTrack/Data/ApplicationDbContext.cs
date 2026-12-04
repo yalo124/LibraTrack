@@ -1,7 +1,6 @@
 ﻿using LibraTrack.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System.Net;
 
 namespace LibraTrack.Data;
 
@@ -22,6 +21,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.Entity<ApplicationUser>().HasIndex(u => u.SchoolId).IsUnique();
 
         builder.Entity<Category>().HasData(
             new Category { CategoryId = 1, Name = "Programming", Description = "Software and coding books" },
@@ -79,5 +80,14 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<Book>().HasIndex(b => b.Title);
         builder.Entity<Book>().HasIndex(b => b.Author);
         builder.Entity<Book>().HasIndex(b => b.ISBN);
+
+        builder.Entity<Borrowing>().HasIndex(b => new { b.UserId, b.ReturnDate });
+        builder.Entity<Borrowing>().HasIndex(b => new { b.ReturnDate, b.DueDate });
+        builder.Entity<Borrowing>().HasIndex(b => new { b.BorrowDate });
+
+        builder.Entity<Reservation>().HasIndex(r => new { r.Status, r.ExpiryDate });
+        builder.Entity<Reservation>().HasIndex(r => new { r.BookId, r.Status, r.ReservedDate });
+        builder.Entity<Reservation>().HasIndex(r => new { r.UserId, r.Status });
+
     }
 }
