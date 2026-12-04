@@ -1,0 +1,83 @@
+﻿@page
+@using LibraTrack.Models
+@using LibraTrack.ViewModels
+@model BorrowHistoryModel
+@{
+    ViewData["Title"] = "Borrow history";
+    ViewData["ActivePage"] = ManageNavPages.BorrowHistory;   // highlights the tab in the sidebar
+    bool filtered = Model.Status != HistoryStatus.All || Model.From.HasValue || Model.To.HasValue;
+}
+
+<h3>@ViewData["Title"]</h3>
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+<!-- Filter form: method="get" puts the choices in the URL, so paging links can keep them -->
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-12 col-md-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<HistoryStatus>()" class="form-select"></select>
+    </div>
+    <div class="col-6 col-md-3">
+        <label asp-for="From" class="form-label"></label>
+        <input asp-for="From" type="date" class="form-control" />
+    </div>
+    <div class="col-6 col-md-3">
+        <label asp-for="To" class="form-label"></label>
+        <input asp-for="To" type="date" class="form-control" />
+    </div>
+    <div class="col-12 col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a asp-page="./BorrowHistory" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+@if (Model.History.TotalItems == 0)
+{
+    <div class="alert alert-info">
+        @(filtered ? "No records match your filters." : "You have no borrowing records yet.")
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <!-- scrolls sideways on phones instead of breaking the layout -->
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.History.Items)
+                {
+                    <tr class="@(r.Status == "Overdue" ? "table-danger" : "")">
+                        <td>@r.BookTitle <small class="text-muted d-block">@r.Barcode</small></td>
+                        <td>@r.BorrowDate.ToString("MMM d, yyyy")</td>
+                        <td>@r.DueDate.ToString("MMM d, yyyy")</td>
+                        <td>@(r.ReturnDate?.ToString("MMM d, yyyy") ?? "—")</td>
+                        <td>
+                            <span class="badge @(r.Status == "Overdue" ? "bg-danger" : r.Status == "Active" ? "bg-success" : "bg-secondary")">@r.Status</span>
+                            @if (r.Status == "Overdue")
+                            {
+                                <small class="text-danger d-block">@r.DaysOverdue day(s) late</small>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Previous / Next: each link repeats the current filters so they survive paging -->
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.History.HasPrevious ? "" : "disabled")">
+                <a class="page-link" asp-page="./BorrowHistory" asp-route-PageNumber="@(Model.History.Page - 1)"
+                   asp-route-Status="@Model.Status" asp-route-From="@Model.From?.ToString("yyyy-MM-dd")" asp-route-To="@Model.To?.ToString("yyyy-MM-dd")">Previous</a>
+            </li>
+            <li class="page-item disabled"><span class="page-link">Page @Model.History.Page of @Model.History.TotalPages</span></li>
+            <li class="page-item @(Model.History.HasNext ? "" : "disabled")">
+                <a class="page-link" asp-page="./BorrowHistory" asp-route-PageNumber="@(Model.History.Page + 1)"
+                   asp-route-Status="@Model.Status" asp-route-From="@Model.From?.ToString("yyyy-MM-dd")" asp-route-To="@Model.To?.ToString("yyyy-MM-dd")">Next</a>
+            </li>
+        </ul>
+    </nav>
+}
