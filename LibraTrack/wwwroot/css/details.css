@@ -1,0 +1,117 @@
+﻿/* Book details page: matches the search page */
+.details-page {
+    --maroon: #430615;
+    --maroon-light: #751b39;
+    --mauve: #b0929a;
+    --gold: #d9a85c;
+    --cream: #fbf6f1;
+    --gradient: linear-gradient(135deg, #2b020d, #430615 50%, #751b39);
+    --shadow: 0 10px 30px rgba(67, 6, 21, 0.12);
+    font-family: "Poppins", Arial, sans-serif;
+    color: var(--maroon);
+    background: var(--cream);
+    padding: 2rem;
+    margin-top: 1.5rem;
+    border-top: 4px solid var(--gold);
+    border-radius: 1.2rem;
+    box-shadow: var(--shadow);
+    animation: fade-up 0.6s ease both;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.details-page h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: var(--maroon);
+}
+
+    .details-page h1::after {
+        content: "";
+        display: block;
+        width: 3.5rem;
+        height: 4px;
+        margin-top: 0.3rem;
+        background: var(--gold);
+    }
+
+.details-page h5 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.details-page .text-muted {
+    color: #8a6772 !important;
+}
+
+.details-page dt {
+    color: #8a6772;
+    font-weight: 500;
+}
+
+.details-page dd {
+    font-weight: 700;
+}
+
+.details-page .table {
+    --bs-table-color: var(--maroon);
+    background: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+    .details-page .table thead th {
+        background: var(--maroon);
+        color: #fff;
+        border-bottom: 3px solid var(--gold);
+    }
+
+/* Buttons */
+.details-page .btn {
+    border-radius: 3rem;
+    font-weight: 700;
+    padding: 0.5rem 1.5rem;
+    transition: 0.25s;
+}
+
+.details-page .btn-primary,
+.details-page .btn-outline-primary {
+    background: var(--gradient);
+    border: none;
+    color: #fff;
+}
+
+.details-page .btn-secondary {
+    background: transparent;
+    border: 2px solid var(--maroon);
+    color: var(--maroon);
+}
+
+.details-page .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.details-page .btn-secondary:hover {
+    background: var(--maroon);
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .details-page {
+        animation: none;
+    }
+}
