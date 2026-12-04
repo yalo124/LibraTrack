@@ -1,64 +1,50 @@
 @page
 @model LoginModel
 
+@{
+    ViewData["Title"] = "Log in";
+}
 
+<section class="lt-auth-page">
+    <div class="lt-auth-panel">
+        <div class="lt-avatar" aria-hidden="true"></div>
+        <h1>USER LOG IN</h1>
+        <p class="lt-subtitle">Welcome back! Please log in to continue.</p>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="~/css/style.css" />
+        <form id="account" method="post" class="lt-auth-form">
+            <div asp-validation-summary="ModelOnly" class="lt-auth-validation" role="alert"></div>
 
-
-<body>
-    <h1>@ViewData["Title"]</h1>
-    <div>
-        <main class="auth-page" id="login">
-            <section class="auth-panel">
-                <div class="avatar"></div>
-                <form id="account" method="post" class="auth-form">
-                    <h2>Use a local account to log in.</h2>
-                    <p class="subtitle">Welcome back! Please log in to continue.</p>
-                    <hr />
-                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-                    <div class="form-floating mb-3">
-                        <!--email-->
-                        <input asp-for="Input.Email" class="field" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                        
-                        <span asp-validation-for="Input.Email" class="text-danger"></span>
-                    </div>
-                    <div class="form-floating mb-3">
-                        <!--password-->
-                        <input asp-for="Input.Password" class="field" autocomplete="current-password" aria-required="true" placeholder="password" />
-                        
-                        <span asp-validation-for="Input.Password" class="text-danger"></span>
-                    </div>
-                    <div class="checkbox mb-3">
-                        <label asp-for="Input.RememberMe" class="remember">
-                            <input class="form-check-input" asp-for="Input.RememberMe" />
-                            @Html.DisplayNameFor(m => m.Input.RememberMe)
-                        </label>
-                    </div>
-                    <div>
-                        <!--login-->
-                        <button id="login-submit" type="submit" class="btn">Log in</button>
-                    </div>
-
-                    <div>
-                        <!--register new user-->
-                        <p class="switch">
-                            <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a>
-                        </p>
-                    </div>
-                </form>
-            </section>
-            <div class="auth-art" aria-hidden="true">
-                <div class="stripe"></div>
-                <div class="shape"></div>
-                <img class="art-logo" src="images/logo(white).jpeg" alt="">
+            <div class="lt-field-group">
+                <input asp-for="Input.Email" class="lt-field" autocomplete="username" aria-required="true" placeholder="EMAIL" aria-label="Email" />
+                <span asp-validation-for="Input.Email" class="lt-field-error"></span>
             </div>
-        </main>
+
+            <div class="lt-field-group">
+                <input asp-for="Input.Password" class="lt-field" autocomplete="current-password" aria-required="true" placeholder="PASSWORD" aria-label="Password" />
+                <span asp-validation-for="Input.Password" class="lt-field-error"></span>
+            </div>
+
+            <label class="lt-remember" asp-for="Input.RememberMe">
+                <input asp-for="Input.RememberMe" />
+                <span>Remember Me</span>
+            </label>
+
+            <button id="login-submit" type="submit" class="lt-auth-submit">LOG IN</button>
+
+            <div class="lt-auth-links">
+                <div>No account yet? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Sign up</a></div>
+                <div><a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a></div>
+            </div>
+        </form>
     </div>
 
-    @section Scripts {
-        <partial name="_ValidationScriptsPartial" />
-    }
-</body>
+    <div class="lt-auth-art" aria-hidden="true">
+        <div class="lt-stripe"></div>
+        <div class="lt-shape"></div>
+        <img class="lt-art-logo" src="~/images/logo(white).jpeg" alt="" />
+    </div>
+</section>
 
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

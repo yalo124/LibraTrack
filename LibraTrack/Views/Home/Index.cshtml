@@ -1,75 +1,82 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@{
+    ViewData["Title"] = "Home";
 }
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="~/css/style.css" />
 
-<main class="home">
-    <section class="page-title" id="home">
+<div class="lt-home">
+    <section class="lt-page-title" id="home">
         <h1>LibraTrack: A Library Book Borrowing and Reservation System</h1>
     </section>
 
-    <section class="about-section" id="about">
-        <div class="about-content">
+    <section class="lt-about-section" id="about">
+        <div class="lt-about-content">
             <h2>ABOUT US</h2>
             <p>Welcome to LibraTrack, a digital library management platform designed to make borrowing, reserving, and returning books easier and more convenient for students.</p>
             <p>LibraTrack provides students with an accessible way to explore the library's collection without the need for unnecessary physical visits or long waiting times.</p>
             <p>Through our system, users can browse available books, check their borrowing status, reserve titles, and manage their library transactions in one convenient platform.</p>
             <p>We believe that access to knowledge should be simple, organized, and accessible to everyone. With LibraTrack, we aim to bridge traditional library services with modern technology, creating a more efficient and student-friendly library experience.</p>
-            <p class="tagline">LibraTrack — Track Your Books, Discover Knowledge.</p>
+            <p class="lt-tagline">LibraTrack — Track Your Books, Discover Knowledge.</p>
         </div>
     </section>
 
-    <section class="info-section" id="explore">
-        <img class="watermark" src="images/logo.jpeg" alt="">
+    <section class="lt-info-section" id="explore">
+        <img class="lt-watermark" src="~/images/logo.jpeg" alt="" aria-hidden="true" />
 
-        <div class="mission-vision reveal">
+        <div class="lt-mission-vision">
             <article id="mission">
-                <span class="mission-icon" aria-hidden="true"></span>
+                
                 <h3>Our Mission</h3>
                 <p>To simplify library transactions by providing an accessible and efficient digital platform for book borrowing, reservations, and returns.</p>
             </article>
             <article id="vision">
-                <span class="mission-icon" aria-hidden="true"></span>
                 <h3>Our Vision</h3>
                 <p>To create a smarter, more connected library environment where students can access information and learning resources with ease.</p>
             </article>
         </div>
 
-        <div class="features reveal" id="services">
+        <div class="lt-features" id="services">
             <h2>What you can do?</h2>
-            <p class="features-intro">Everything you need for your library, in one place.</p>
-            <div class="feature-grid">
-                <article class="feature-card">
-                    <span class="feature-icon" aria-hidden="true">📚</span>
+            <p class="lt-features-intro">Everything you need for your library, in one place.</p>
+            <div class="lt-feature-grid">
+                <a class="lt-feature-card" asp-controller="Catalog" asp-action="Index">
+                    <span class="lt-feature-icon" aria-hidden="true">📚</span>
                     <h3>Browse Books</h3>
                     <p>Discover and explore the library's collection of academic books and learning materials.</p>
-                </article>
-                <article class="feature-card">
-                    <span class="feature-icon" aria-hidden="true">🔖</span>
+                </a>
+                <a class="lt-feature-card" asp-controller="Search" asp-action="Index">
+                    <span class="lt-feature-icon" aria-hidden="true">🔖</span>
                     <h3>Reserve Books</h3>
                     <p>Reserve available titles ahead of time for a more convenient library experience.</p>
-                </article>
-                <article class="feature-card">
-                    <span class="feature-icon" aria-hidden="true">🔄</span>
+                </a>
+                <a class="lt-feature-card" asp-area="Identity" asp-page="/Account/Manage/Index">
+                    <span class="lt-feature-icon" aria-hidden="true">🔄</span>
                     <h3>Borrow &amp; Return</h3>
                     <p>Keep track of your borrowed books and stay informed about your transactions.</p>
-                </article>
-                <article class="feature-card">
-                    <span class="feature-icon" aria-hidden="true">📊</span>
+                </a>
+                <a class="lt-feature-card" asp-area="Identity" asp-page="/Account/Manage/Index">
+                    <span class="lt-feature-icon" aria-hidden="true">📊</span>
                     <h3>Track Transactions</h3>
                     <p>Monitor your reservations, borrowing history, and book return status.</p>
-                </article>
+                </a>
             </div>
         </div>
     </section>
 
-    <section class="get-started" id="account">
+    <section class="lt-get-started" id="account">
         <h2>Get Started with LIBRATRACK</h2>
-        <div class="account-buttons">
-            <a class="btn btn-light" href="#login">LOG IN</a>
-            <a class="btn btn-light" href="#signup">SIGN UP</a>
+        <div class="lt-account-buttons">
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <a class="lt-btn lt-btn-light" asp-controller="Catalog" asp-action="Index">BROWSE CATALOG</a>
+                <a class="lt-btn lt-btn-light" asp-area="Identity" asp-page="/Account/Manage/Index">MY ACCOUNT</a>
+            }
+            else
+            {
+                <a class="lt-btn lt-btn-light" asp-area="Identity" asp-page="/Account/Login">LOG IN</a>
+                <a class="lt-btn lt-btn-light" asp-area="Identity" asp-page="/Account/Register">SIGN UP</a>
+            }
         </div>
-        <img class="footer-logo" src="images/logo(white).jpeg" alt="LibraTrack logo">
+        <img class="lt-footer-logo" src="~/images/logo(white).jpeg" alt="LibraTrack logo" />
     </section>
-</main>
+</div>

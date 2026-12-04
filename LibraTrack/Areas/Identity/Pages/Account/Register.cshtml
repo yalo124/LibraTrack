@@ -1,71 +1,67 @@
 @page
 @model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="~/css/style.css" />
+<section class="lt-auth-page">
+    <div class="lt-auth-panel is-wide">
+        <div class="lt-avatar" aria-hidden="true"></div>
+        <h1>USER SIGN UP</h1>
+        <p class="lt-subtitle">Create your account to start borrowing.</p>
 
-<h1>@ViewData["Title"]</h1>
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="lt-auth-form">
+            <div asp-validation-summary="ModelOnly" class="lt-auth-validation" role="alert"></div>
 
-<main class="auth-page" id="signup">
-    <section class="auth-panel">
-        
-            <div class="avatar"></div>
-            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="auth-form">
-                <h2>Create a new account.</h2>
-                <p class="subtitle">Create your account to start borrowing.</p>
-                <hr />
-                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-                <div class="form-floating mb-3">
-                    <!--email-->
-                    <input asp-for="Input.Email" class="field" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                    
-                    <span asp-validation-for="Input.Email" class="text-danger"></span>
-                </div>
-                <div class="form-floating mb-3">
-                    <!--fullname-->
-                    <input asp-for="Input.Full_Name" class="field" placeholder="Full Name" />
-                    
-                    <span asp-validation-for="Input.Full_Name" class="text-danger"></span>
-                </div>
+            <div class="lt-field-group">
+                <input asp-for="Input.Email" class="lt-field" autocomplete="username" aria-required="true" placeholder="EMAIL" aria-label="Email" />
+                <span asp-validation-for="Input.Email" class="lt-field-error"></span>
+            </div>
 
-                <div class="form-floating mb-3">
-                    <!--id-->
-                    <input asp-for="Input.School_Id" class="field" placeholder="ID Number" />
-                    
-                    <span asp-validation-for="Input.School_Id" class="text-danger"></span>
-                </div>
+            <div class="lt-field-group">
+                <input asp-for="Input.Full_Name" class="lt-field" aria-required="true" placeholder="FULL NAME" aria-label="Full Name" />
+                <span asp-validation-for="Input.Full_Name" class="lt-field-error"></span>
+            </div>
 
-                <div class="form-floating mb-3">
-                    <!--role-->
-                    <select asp-for="Input.Role" class="field">
-                        <option value="" disabled selected>I AM A...</option>
-                        <option value="Student">Student</option>
-                        <option value="StaffFaculty">Staff / Faculty</option>
-                    </select>
-                   
-                </div>
+            <div class="lt-field-group">
+                <input asp-for="Input.School_Id" class="lt-field" placeholder="STUDENT / STAFF ID" aria-label="Student or Staff ID" />
+                <span asp-validation-for="Input.School_Id" class="lt-field-error"></span>
+            </div>
 
-                <div class="form-floating mb-3">
-                    <!--password-->
-                    <input asp-for="Input.Password" class="field" autocomplete="new-password" aria-required="true" placeholder="password" />
-                    
-                    <span asp-validation-for="Input.Password" class="text-danger"></span>
-                </div>
-                <div class="form-floating mb-3">
-                    <!--confirm password-->
-                    <input asp-for="Input.ConfirmPassword" class="field" autocomplete="new-password" aria-required="true" placeholder="password" />
-                    
-                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-                </div>
-                <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
-            </form>
-    </section>
-    <div class="auth-art" aria-hidden="true">
-        <div class="stripe"></div>
-        <div class="shape"></div>
-        <img class="art-logo" src="images/logo(white).jpeg" alt="">
+            <div class="lt-field-group">
+                <select asp-for="Input.Role" class="lt-field" aria-label="I am a">
+                    <option value="Student">Student</option>
+                    <option value="StaffFaculty">Staff / Faculty</option>
+                </select>
+                <span asp-validation-for="Input.Role" class="lt-field-error"></span>
+            </div>
+
+            <div class="lt-field-group">
+                <input asp-for="Input.Password" class="lt-field" autocomplete="new-password" aria-required="true" placeholder="PASSWORD" aria-label="Password" />
+                <span asp-validation-for="Input.Password" class="lt-field-error"></span>
+            </div>
+
+            <div class="lt-field-group">
+                <input asp-for="Input.ConfirmPassword" class="lt-field" autocomplete="new-password" aria-required="true" placeholder="CONFIRM PASSWORD" aria-label="Confirm Password" />
+                <span asp-validation-for="Input.ConfirmPassword" class="lt-field-error"></span>
+            </div>
+
+            <button id="registerSubmit" type="submit" class="lt-auth-submit">SIGN UP</button>
+            <a class="lt-guest-btn" asp-area="" asp-controller="Search" asp-action="Index">Continue as Guest</a>
+
+            <div class="lt-auth-links">
+                Already have an account? <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Log in</a>
+            </div>
+        </form>
     </div>
-</main>
+
+    <div class="lt-auth-art" aria-hidden="true">
+        <div class="lt-stripe"></div>
+        <div class="lt-shape"></div>
+        <img class="lt-art-logo" src="~/images/logo(white).jpeg" alt="" />
+    </div>
+</section>
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
