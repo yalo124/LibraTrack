@@ -159,43 +159,333 @@ namespace LibraTrack.Migrations
                     b.HasData(
                         new
                         {
-                            BookId = 1,
-                            Author = "Robert C. Martin",
-                            CategoryId = 1,
-                            ISBN = "9780132350884",
-                            IsDeleted = false,
-                            IsFeatured = true,
-                            Title = "Clean Code"
-                        },
-                        new
-                        {
-                            BookId = 2,
-                            Author = "Mark Lutz",
-                            CategoryId = 1,
-                            ISBN = "978059615808",
-                            IsDeleted = false,
-                            IsFeatured = true,
-                            Title = "Pyhton Pocket"
-                        },
-                        new
-                        {
                             BookId = 101,
-                            Author = " Tomohito Oda",
+                            Author = "G.S. Sawhney",
                             CategoryId = 2,
-                            ISBN = "978059615825",
+                            CoverImageUrl = "/images/CoverImage/Fundamentals of Mechanical Engineering 2nd edition.jpg",
+                            ISBN = "978-8120337763",
                             IsDeleted = false,
-                            IsFeatured = true,
-                            Title = "Komi Can't Communicate"
+                            IsFeatured = false,
+                            Title = "Fundamentals of Mechanical Engineering 2nd Edition"
+                        },
+                        new
+                        {
+                            BookId = 102,
+                            Author = "Saeed Moaveni",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Engineering fundamentals 7th edition.jpg",
+                            ISBN = "978-0357684429",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Engineering Fundamentals 7th Edition"
                         },
                         new
                         {
                             BookId = 103,
-                            Author = "Boisy G. Pitre",
-                            CategoryId = 1,
-                            ISBN = "978-0-134-04470-5",
+                            Author = "Robert J. Pond, Jeffrey L. Rankinen",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Introduction to engineering technology.jpg",
+                            ISBN = "978-0132840118",
                             IsDeleted = false,
-                            IsFeatured = true,
-                            Title = "Swift for Beginners"
+                            IsFeatured = false,
+                            Title = "Introduction to Engineering Technology 8th Edition"
+                        },
+                        new
+                        {
+                            BookId = 104,
+                            Author = "David M. Himmelblau, James B. Riggs",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Basic Principles in chemical engineering.jpg",
+                            ISBN = "978-1292440965",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Basic Principles and Calculations in Chemical Engineering 9th Edition"
+                        },
+                        new
+                        {
+                            BookId = 105,
+                            Author = "James Lance",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Basic Principles in chemical engineering.jpg",
+                            ISBN = "978-1492981541",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "The Beginner's Guide to Engineering: Computer Engineering"
+                        },
+                        new
+                        {
+                            BookId = 106,
+                            Author = "Keith Marchildon, David Mody",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/practical chemical engineers.jpg",
+                            ISBN = "978-1394203840",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Practical Process Design for Chemical Engineers"
+                        },
+                        new
+                        {
+                            BookId = 107,
+                            Author = "M Rashad Islam, A K M Monayem H Mazumder, Mahbub Ahmed",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Engineering dynamics.jpg",
+                            ISBN = "978-1032255613",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Engineering Dynamics"
+                        },
+                        new
+                        {
+                            BookId = 108,
+                            Author = "M. P. Poonia, S. C. Sharma",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Basic mechanical engineering.jpg",
+                            ISBN = "978-9386173331",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Basic Mechanical Engineering"
+                        },
+                        new
+                        {
+                            BookId = 109,
+                            Author = "Pradeep Jain, A.P. Gautam, Ankita Maheshwari",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Engineering graphics and design.jpg",
+                            ISBN = "978-9386173478",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Engineering Graphics and Design"
+                        },
+                        new
+                        {
+                            BookId = 110,
+                            Author = "Strimel, Grubbs, Wright",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Foundations of engTech.jpg",
+                            ISBN = "979-8888173992",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Foundations of Engineering & Technology 8th Edition"
+                        },
+                        new
+                        {
+                            BookId = 111,
+                            Author = "Karen Lee Hansen, Kent E. Zenobia",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Civil engineer's handbook.jpg",
+                            ISBN = "978-1119739791",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Civil Engineer's Handbook of Professional Practice 2nd Edition"
+                        },
+                        new
+                        {
+                            BookId = 112,
+                            Author = "Sharad Chandra Rajpoot, Mohammad Arsh Khan, Nitesh Kumar Sharma",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Basic electronics.jpg",
+                            ISBN = "978-1-913482-63-3",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Basic Electronics & Electrical Engineering"
+                        },
+                        new
+                        {
+                            BookId = 113,
+                            Author = "R.C. Hibbeler",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/Engineering mechanics.jpg",
+                            ISBN = "978-1292444048",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Engineering Mechanics Statics 15th Edition in SI Units"
+                        },
+                        new
+                        {
+                            BookId = 114,
+                            Author = "John R. Reisel",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/engineering thermodynamics.jpg",
+                            ISBN = "978-1337711197",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Principles of Engineering Thermodynamics 2nd Edition"
+                        },
+                        new
+                        {
+                            BookId = 115,
+                            Author = "David Farley",
+                            CategoryId = 2,
+                            CoverImageUrl = "/images/CoverImage/ModernSoftwareEngineeringBook.jpg",
+                            ISBN = "978-0137314911",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Modern Software Engineering"
+                        },
+                        new
+                        {
+                            BookId = 116,
+                            Author = "Tom Johnson",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/TheComputerScience.jpg",
+                            ISBN = "979-8390289273",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "The Computer Science Book 2nd Edition"
+                        },
+                        new
+                        {
+                            BookId = 117,
+                            Author = "Zach Codings",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/computer programming and cyber.jpg",
+                            ISBN = "978-1671532908",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Computer Programming and Cyber Security for Beginners"
+                        },
+                        new
+                        {
+                            BookId = 118,
+                            Author = "Michael Freeman, Joel Ross",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/programming skills.jpg",
+                            ISBN = "978-93-89552-92-8",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Programming Skills for Data Science"
+                        },
+                        new
+                        {
+                            BookId = 119,
+                            Author = "Alexander Bell",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/computer programming.jpg",
+                            ISBN = "978-1075569982",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Computer Programming"
+                        },
+                        new
+                        {
+                            BookId = 120,
+                            Author = "Emily Jones",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/fundamentals of computer programming.jpg",
+                            ISBN = "978-1639892242",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Fundamentals of Computer Programming"
+                        },
+                        new
+                        {
+                            BookId = 121,
+                            Author = "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/algorithms.jpg",
+                            ISBN = "978-0-262-03384-8",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Introduction to Algorithms 3rd Edition"
+                        },
+                        new
+                        {
+                            BookId = 122,
+                            Author = "Eric Lengyel",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/mathematicsfor3d.jpg",
+                            ISBN = "978-1435458864",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Mathematics for 3D Game Programming and Computer Graphics 3rd Edition"
+                        },
+                        new
+                        {
+                            BookId = 123,
+                            Author = "Dr. Svetlin Nakov",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/csharp.png",
+                            ISBN = "978-619-00-0902-3",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Programming Basics with C#"
+                        },
+                        new
+                        {
+                            BookId = 124,
+                            Author = "Simon Long",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/cgui.png",
+                            ISBN = "9781912047659",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "An Introduction to C & GUI Programming"
+                        },
+                        new
+                        {
+                            BookId = 125,
+                            Author = "Bjarne Stroustrup",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/programming 3rd edition.jpg",
+                            ISBN = "0138308683",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Programming Principles and Practice Using C++ 3rd Edition"
+                        },
+                        new
+                        {
+                            BookId = 126,
+                            Author = "Motopeda Oluyide",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/introduction to cs.jpg",
+                            ISBN = "978-1774697658",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Introduction to Computer Science"
+                        },
+                        new
+                        {
+                            BookId = 127,
+                            Author = "Marijn Haverbeke",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/javascript.jpg",
+                            ISBN = "978-1593279509",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Eloquent Javascript 3rd Edition"
+                        },
+                        new
+                        {
+                            BookId = 128,
+                            Author = "Svetlin Nakov, PhD",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/java.jpg",
+                            ISBN = "978-619-00-1402-7",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Programming Basics with Java"
+                        },
+                        new
+                        {
+                            BookId = 129,
+                            Author = "Joshua Crotts",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/principles of computer science.jpg",
+                            ISBN = "978-1604271997",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Principles of Computer Science"
+                        },
+                        new
+                        {
+                            BookId = 130,
+                            Author = "Svetlin Nakov, PhD",
+                            CategoryId = 1,
+                            CoverImageUrl = "/images/CoverImage/pythonprogamming.png",
+                            ISBN = "978-619-00-1403-4",
+                            IsDeleted = false,
+                            IsFeatured = false,
+                            Title = "Programming Basics with Python"
                         });
                 });
 
@@ -241,7 +531,7 @@ namespace LibraTrack.Migrations
                         {
                             CopyId = 1,
                             Barcode = "LIB-0001",
-                            BookId = 1,
+                            BookId = 101,
                             Branch = "Main",
                             IsDeleted = false,
                             Status = 0
@@ -250,7 +540,7 @@ namespace LibraTrack.Migrations
                         {
                             CopyId = 2,
                             Barcode = "LIB-0002",
-                            BookId = 1,
+                            BookId = 101,
                             Branch = "Main",
                             IsDeleted = false,
                             Status = 0
@@ -259,28 +549,523 @@ namespace LibraTrack.Migrations
                         {
                             CopyId = 3,
                             Barcode = "LIB-0003",
-                            BookId = 2,
+                            BookId = 102,
                             Branch = "Main",
                             IsDeleted = false,
                             Status = 0
                         },
                         new
                         {
-                            CopyId = 101,
+                            CopyId = 4,
                             Barcode = "LIB-0004",
-                            BookId = 101,
+                            BookId = 102,
                             Branch = "Main",
                             IsDeleted = false,
                             Status = 0
                         },
                         new
                         {
-                            CopyId = 103,
+                            CopyId = 5,
+                            Barcode = "LIB-0005",
+                            BookId = 103,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 6,
                             Barcode = "LIB-0006",
                             BookId = 103,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 1
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 7,
+                            Barcode = "LIB-0007",
+                            BookId = 104,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 8,
+                            Barcode = "LIB-0008",
+                            BookId = 104,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 9,
+                            Barcode = "LIB-0009",
+                            BookId = 105,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 10,
+                            Barcode = "LIB-0010",
+                            BookId = 105,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 11,
+                            Barcode = "LIB-0011",
+                            BookId = 106,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 12,
+                            Barcode = "LIB-0012",
+                            BookId = 106,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 13,
+                            Barcode = "LIB-0013",
+                            BookId = 107,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 14,
+                            Barcode = "LIB-0014",
+                            BookId = 107,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 15,
+                            Barcode = "LIB-0015",
+                            BookId = 108,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 16,
+                            Barcode = "LIB-0016",
+                            BookId = 108,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 17,
+                            Barcode = "LIB-0017",
+                            BookId = 109,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 18,
+                            Barcode = "LIB-0018",
+                            BookId = 109,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 19,
+                            Barcode = "LIB-0019",
+                            BookId = 110,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 20,
+                            Barcode = "LIB-0020",
+                            BookId = 110,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 21,
+                            Barcode = "LIB-0021",
+                            BookId = 111,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 22,
+                            Barcode = "LIB-0022",
+                            BookId = 111,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 23,
+                            Barcode = "LIB-0023",
+                            BookId = 112,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 24,
+                            Barcode = "LIB-0024",
+                            BookId = 112,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 25,
+                            Barcode = "LIB-0025",
+                            BookId = 113,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 26,
+                            Barcode = "LIB-0026",
+                            BookId = 113,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 27,
+                            Barcode = "LIB-0027",
+                            BookId = 114,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 28,
+                            Barcode = "LIB-0028",
+                            BookId = 114,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 29,
+                            Barcode = "LIB-0029",
+                            BookId = 115,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 30,
+                            Barcode = "LIB-0030",
+                            BookId = 115,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 31,
+                            Barcode = "LIB-0031",
+                            BookId = 116,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 32,
+                            Barcode = "LIB-0032",
+                            BookId = 116,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 33,
+                            Barcode = "LIB-0033",
+                            BookId = 117,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 34,
+                            Barcode = "LIB-0034",
+                            BookId = 117,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 35,
+                            Barcode = "LIB-0035",
+                            BookId = 118,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 36,
+                            Barcode = "LIB-0036",
+                            BookId = 118,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 37,
+                            Barcode = "LIB-0037",
+                            BookId = 119,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 38,
+                            Barcode = "LIB-0038",
+                            BookId = 119,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 39,
+                            Barcode = "LIB-0039",
+                            BookId = 120,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 40,
+                            Barcode = "LIB-0040",
+                            BookId = 120,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 41,
+                            Barcode = "LIB-0041",
+                            BookId = 121,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 42,
+                            Barcode = "LIB-0042",
+                            BookId = 121,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 43,
+                            Barcode = "LIB-0043",
+                            BookId = 122,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 44,
+                            Barcode = "LIB-0044",
+                            BookId = 122,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 45,
+                            Barcode = "LIB-0045",
+                            BookId = 123,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 46,
+                            Barcode = "LIB-0046",
+                            BookId = 123,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 47,
+                            Barcode = "LIB-0047",
+                            BookId = 124,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 48,
+                            Barcode = "LIB-0048",
+                            BookId = 124,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 49,
+                            Barcode = "LIB-0049",
+                            BookId = 125,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 50,
+                            Barcode = "LIB-0050",
+                            BookId = 125,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 51,
+                            Barcode = "LIB-0051",
+                            BookId = 126,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 52,
+                            Barcode = "LIB-0052",
+                            BookId = 126,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 53,
+                            Barcode = "LIB-0053",
+                            BookId = 127,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 54,
+                            Barcode = "LIB-0054",
+                            BookId = 127,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 55,
+                            Barcode = "LIB-0055",
+                            BookId = 128,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 56,
+                            Barcode = "LIB-0056",
+                            BookId = 128,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 57,
+                            Barcode = "LIB-0057",
+                            BookId = 129,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 58,
+                            Barcode = "LIB-0058",
+                            BookId = 129,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 59,
+                            Barcode = "LIB-0059",
+                            BookId = 130,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            CopyId = 60,
+                            Barcode = "LIB-0060",
+                            BookId = 130,
+                            Branch = "Main",
+                            IsDeleted = false,
+                            Status = 0
                         });
                 });
 
@@ -357,8 +1142,8 @@ namespace LibraTrack.Migrations
                         new
                         {
                             CategoryId = 2,
-                            Description = "Japanase Comic",
-                            Name = "Manga"
+                            Description = "Books for engineering",
+                            Name = "Engineering"
                         });
                 });
 
