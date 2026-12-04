@@ -2,125 +2,320 @@
 @using LibraTrack.Models
 @{
     ViewData["Title"] = "Dashboard";
+
+    var totalQueue = Model.Borrowed.Count + Model.Overdue.Count + Model.PickUps.Count;
+    var barBase = Math.Max(1, totalQueue);
+    var borrowedPct = (int)Math.Round(Model.Borrowed.Count * 100.0 / barBase);
+    var overduePct = (int)Math.Round(Model.Overdue.Count * 100.0 / barBase);
+    var pickupPct = (int)Math.Round(Model.PickUps.Count * 100.0 / barBase);
 }
 
-<h1 class="h3 mb-3">Librarian Dashboard</h1>
-
-@if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Librarian))
-{
-    <a class="nav-link text-dark" asp-controller="QuickSearch" asp-action="Index">Quick Search</a>
-    <a class="nav-link text-dark" asp-area="" asp-controller="ManageCatalog" asp-action="Index">Manage Catalog</a>
-    <a class="nav-link text-dark" asp-area="" asp-controller="BorrowReturn" asp-action="Index">Checkout / Return</a>
+@section Styles {
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
 }
-<!---->
-<br>
-<!-- Tiles: three counts. The overdue tile is red when there is anything overdue -->
-<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
-    <div class="col">
-        <div class="card text-bg-primary h-100">
-            <div class="card-body">
-                <div class="display-6">@Model.BorrowedToday</div>
-                <div>Borrowed today</div>
+
+<div class="lt-dash">
+    <!-- Top Console Header -->
+    <div class="lt-dash-header">
+        <div class="container lt-dash-header-inner">
+            <div class="lt-dash-brand">
+                <div>
+                    <h1>Librarian Dashboard</h1>
+                </div>
             </div>
+
+            @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Librarian))
+            {
+                <nav class="lt-dash-nav" aria-label="Librarian shortcuts">
+                    <a asp-controller="QuickSearch" asp-action="Index">Quick Search</a>
+                    <a asp-area="" asp-controller="ManageCatalog" asp-action="Index">Manage Catalog</a>
+                    <a class="is-cta" asp-area="" asp-controller="BorrowReturn" asp-action="Index">Checkout / Return</a>
+                </nav>
+            }
         </div>
     </div>
-    <div class="col">
-        <div class="card @(Model.OverdueCount > 0 ? "text-bg-danger" : "text-bg-success") h-100">
-            <div class="card-body">
-                <div class="display-6">@Model.OverdueCount</div>
-                <div>Overdue</div>
+
+    <div class="container lt-dash-body">
+        <!-- KPI Summary Tiles (3 real metrics from DashboardViewModel) -->
+        <section class="lt-kpi-grid" aria-label="Summary counts">
+            <article class="lt-kpi-card">
+                <div class="lt-kpi-top">
+                    <span class="lt-kpi-label">Borrowed today</span>
+                    <span class="lt-pill-tag is-maroon">TODAY'S LOANS</span>
+                </div>
+                <div class="lt-kpi-value">@Model.BorrowedToday</div>
+                <div class="lt-kpi-sub">@Model.Borrowed.Count active loan(s) currently out</div>
+            </article>
+
+            <article class="lt-kpi-card @(Model.OverdueCount > 0 ? "is-alert" : "")">
+                <div class="lt-kpi-top">
+                    <span class="lt-kpi-label">Overdue</span>
+                    <span class="lt-pill-tag @(Model.OverdueCount > 0 ? "is-red" : "is-green")">
+                        @(Model.OverdueCount > 0 ? "ACTION NEEDED" : "ALL CLEAR")
+                    </span>
+                </div>
+                <div class="lt-kpi-value">@Model.OverdueCount</div>
+                <div class="lt-kpi-sub">
+                    @(Model.OverdueCount > 0 ? "Past due date and awaiting return" : "No overdue books right now")
+                </div>
+            </article>
+
+            <article class="lt-kpi-card">
+                <div class="lt-kpi-top">
+                    <span class="lt-kpi-label">Pending pickups</span>
+                    <span class="lt-pill-tag is-amber">READY AT DESK</span>
+                </div>
+                <div class="lt-kpi-value">@Model.PendingPickups</div>
+                <div class="lt-kpi-sub">Approved or on-hold reservations</div>
+            </article>
+        </section>
+
+        <section class="lt-panel lt-side-card">
+            <h3>Circulation Status &amp; Desk Actions</h3>
+            <div class="lt-status-box @(Model.OverdueCount > 0 ? "is-warn" : "is-ok")">
+                <div>
+                    <strong>@(Model.OverdueCount > 0 ? "Overdue Items Require Follow-Up" : "Circulation Queue Healthy")</strong>
+                    <p>
+                        @(Model.OverdueCount > 0
+                            ? $"{Model.OverdueCount} overdue item(s) and {Model.PendingPickups} pending pickup(s) in queue."
+                            : $"0 overdue items · {Model.PendingPickups} pending pickup(s) waiting at desk.")
+                    </p>
+                </div>
             </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card text-bg-warning h-100">
-            <div class="card-body">
-                <div class="display-6">@Model.PendingPickups</div>
-                <div>Pending pickups</div>
-            </div>
+        </section>
+        <br>
+
+        <!-- Main Workspace Grid -->
+        <div class="lt-dash-grid">
+            <!-- Left Main Panel: Filterable Tables -->
+            <section class="lt-panel">
+                <div class="lt-panel-head">
+                    <div>
+                        <h2>Circulation &amp; Reservation Queue</h2>
+                        <p>Track currently borrowed items, overdue loans, and pending pickups.</p>
+                    </div>
+
+                    <div class="lt-filter-tabs" role="tablist" aria-label="Filter dashboard queues">
+                        <button type="button" class="lt-tab is-active" data-filter="all">All (@totalQueue)</button>
+                        <button type="button" class="lt-tab" data-filter="borrowed">Borrowed (@Model.Borrowed.Count)</button>
+                        <button type="button" class="lt-tab" data-filter="overdue">Overdue (@Model.Overdue.Count)</button>
+                        <button type="button" class="lt-tab" data-filter="pickups">Pickups (@Model.PickUps.Count)</button>
+                    </div>
+                </div>
+
+                <!-- Borrowed Books Section -->
+                <div class="lt-queue-block" data-section="borrowed">
+                    <div class="lt-section-title">
+                        <h3>Borrowed books</h3>
+                        <span class="lt-count-chip">@Model.Borrowed.Count</span>
+                    </div>
+
+                    @if (!Model.Borrowed.Any())
+                    {
+                        <div class="lt-empty">No books are currently borrowed.</div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="lt-table">
+                                <thead>
+                                    <tr>
+                                        <th>Borrower</th>
+                                        <th>Book &amp; Barcode</th>
+                                        <th>Branch</th>
+                                        <th>Borrowed / Due</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var r in Model.Borrowed)
+                                    {
+                                        var isOverdue = r.DueDate < DateTime.Now;
+                                        <tr class="@(isOverdue ? "is-overdue-row" : "")">
+                                            <td>
+                                                <div class="lt-cell-main">@r.BorrowerName</div>
+                                                <div class="lt-cell-sub">@r.SchoolId</div>
+                                            </td>
+                                            <td>
+                                                <div class="lt-cell-main">@r.BookTitle</div>
+                                                <div class="lt-cell-sub">Barcode: @r.Barcode</div>
+                                            </td>
+                                            <td>@(r.Branch ?? "-")</td>
+                                            <td>
+                                                <div class="lt-cell-main">Due @r.DueDate.ToString("MMM d")</div>
+                                                <div class="lt-cell-sub">Borrowed @r.BorrowDate.ToString("MMM d")</div>
+                                            </td>
+                                            <td>
+                                                <span class="lt-pill-tag @(isOverdue ? "is-red" : "is-green")">
+                                                    @(isOverdue ? "OVERDUE" : "LOAN ACTIVE")
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+
+                <!-- Overdue Books Section -->
+                <div class="lt-queue-block" data-section="overdue">
+                    <div class="lt-section-title">
+                        <h3 class="is-danger">Overdue books</h3>
+                        <span class="lt-count-chip is-red">@Model.Overdue.Count</span>
+                    </div>
+
+                    @if (!Model.Overdue.Any())
+                    {
+                        <div class="lt-empty is-success">No overdue books.</div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="lt-table">
+                                <thead>
+                                    <tr>
+                                        <th>Borrower</th>
+                                        <th>Book &amp; Barcode</th>
+                                        <th>Due Date</th>
+                                        <th>Days Overdue</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var r in Model.Overdue)
+                                    {
+                                        <tr class="is-overdue-row">
+                                            <td>
+                                                <div class="lt-cell-main">@r.BorrowerName</div>
+                                                <div class="lt-cell-sub">@r.SchoolId</div>
+                                            </td>
+                                            <td>
+                                                <div class="lt-cell-main">@r.BookTitle</div>
+                                                <div class="lt-cell-sub">Barcode: @r.Barcode</div>
+                                            </td>
+                                            <td>@r.DueDate.ToString("MMM d")</td>
+                                            <td>
+                                                <span class="lt-pill-tag is-red">@r.DaysOverdue day(s) overdue</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+
+                <!-- Pending Pickups Section -->
+                <div class="lt-queue-block" data-section="pickups">
+                    <div class="lt-section-title">
+                        <h3>Pending pickups</h3>
+                        <span class="lt-count-chip">@Model.PickUps.Count</span>
+                    </div>
+
+                    @if (!Model.PickUps.Any())
+                    {
+                        <div class="lt-empty">No pending pickups.</div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="lt-table">
+                                <thead>
+                                    <tr>
+                                        <th>Borrower</th>
+                                        <th>Book Title</th>
+                                        <th>Branch</th>
+                                        <th>Pick Up By</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var r in Model.PickUps)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="lt-cell-main">@r.BorrowerName</div>
+                                                <div class="lt-cell-sub">@r.SchoolId</div>
+                                            </td>
+                                            <td>
+                                                <div class="lt-cell-main">@r.BookTitle</div>
+                                            </td>
+                                            <td>@(r.Branch ?? "-")</td>
+                                            <td>@(r.ExpiryDate?.ToString("MMM d, h:mm tt") ?? "-")</td>
+                                            <td>
+                                                <span class="lt-pill-tag is-amber">PICKUP READY</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </section>
+
+            <!-- Right Sidebar: Queue Breakdown & Quick Actions -->
+            <aside class="lt-dash-side">
+                <section class="lt-panel lt-side-card">
+                    <h3>Queue Breakdown</h3>
+                    <div class="lt-bar-list">
+                        <div class="lt-bar-item">
+                            <div class="lt-bar-meta">
+                                <span>Active Borrowed</span>
+                                <strong>@Model.Borrowed.Count</strong>
+                            </div>
+                            <div class="lt-bar-track">
+                                <div class="lt-bar-fill" style="width: @borrowedPct%"></div>
+                            </div>
+                        </div>
+
+                        <div class="lt-bar-item">
+                            <div class="lt-bar-meta">
+                                <span>Pending Pickups</span>
+                                <strong>@Model.PickUps.Count</strong>
+                            </div>
+                            <div class="lt-bar-track">
+                                <div class="lt-bar-fill is-gold" style="width: @pickupPct%"></div>
+                            </div>
+                        </div>
+
+                        <div class="lt-bar-item">
+                            <div class="lt-bar-meta">
+                                <span>Overdue Items</span>
+                                <strong>@Model.Overdue.Count</strong>
+                            </div>
+                            <div class="lt-bar-track">
+                                <div class="lt-bar-fill is-danger" style="width: @overduePct%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+            </aside>
         </div>
     </div>
 </div>
 
-<h2 class="h5">Borrowed books</h2>
-@if (!Model.Borrowed.Any())
-{
-    <div class="alert alert-info">No books are currently borrowed.</div>
-}
-else
-{
-    <div class="table-responsive mb-4">
-        <table class="table table-sm align-middle">
-            <thead><tr><th>Borrower</th><th>ID</th><th>Book</th><th>Barcode</th><th>Branch</th><th>Borrowed</th><th>Due</th></tr></thead>
-            <tbody>
-                @foreach (var r in Model.Borrowed)
-                {
-                    <tr class="@(r.DueDate < DateTime.Now ? "table-danger" : "")">
-                        <td>@r.BorrowerName</td>
-                        <td>@r.SchoolId</td>
-                        <td>@r.BookTitle</td>
-                        <td>@r.Barcode</td>
-                        <td>@(r.Branch ?? "-")</td>
-                        <td>@r.BorrowDate.ToString("MMM d")</td>
-                        <td>@r.DueDate.ToString("MMM d")</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-}
+@section Scripts {
+    <script>
+        (function () {
+            const tabs = document.querySelectorAll('.lt-filter-tabs .lt-tab');
+            const blocks = document.querySelectorAll('.lt-queue-block');
 
-<h2 class="h5 text-danger">Overdue books</h2>
-@if (!Model.Overdue.Any())
-{
-    <div class="alert alert-success">No overdue books.</div>
-}
-else
-{
-    <div class="table-responsive mb-4">
-        <table class="table table-sm align-middle">
-            <thead><tr><th>Borrower</th><th>ID</th><th>Book</th><th>Barcode</th><th>Due</th><th>Days overdue</th></tr></thead>
-            <tbody>
-                @foreach (var r in Model.Overdue)
-                {
-                    <tr class="table-danger">
-                        <td>@r.BorrowerName</td>
-                        <td>@r.SchoolId</td>
-                        <td>@r.BookTitle</td>
-                        <td>@r.Barcode</td>
-                        <td>@r.DueDate.ToString("MMM d")</td>
-                        <td><span class="badge bg-danger">@r.DaysOverdue</span></td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-}
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.filter;
+                    tabs.forEach(t => t.classList.remove('is-active'));
+                    tab.classList.add('is-active');
 
-<h2 class="h5">Pending pickups</h2>
-@if (!Model.PickUps.Any())
-{
-    <div class="alert alert-info">No pending pickups.</div>
+                    blocks.forEach(block => {
+                        block.style.display = (target === 'all' || block.dataset.section === target)
+                            ? ''
+                            : 'none';
+                    });
+                });
+            });
+        })();
+    </script>
 }
-else
-{
-    <div class="table-responsive">
-        <table class="table table-sm align-middle">
-            <thead><tr><th>Borrower</th><th>ID</th><th>Book</th><th>Branch</th><th>Pick up by</th></tr></thead>
-            <tbody>
-                @foreach (var r in Model.PickUps)
-                {
-                    <tr>
-                        <td>@r.BorrowerName</td>
-                        <td>@r.SchoolId</td>
-                        <td>@r.BookTitle</td>
-                        <td>@(r.Branch ?? "-")</td>
-                        <td>@(r.ExpiryDate?.ToString("MMM d, h:mm tt") ?? "-")</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-}
-
-<!--Vibe-coded part->

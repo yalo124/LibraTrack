@@ -6,7 +6,7 @@
 
 <h1>Catalog</h1>
 
-@* Bootstrap grid: 2 column on phones, 4 on tablets, 10 on large screens *@
+@* Bootstrap grid: 2 column on phones, 4 on tablets, 6 on large screens *@
 <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3">
     @foreach (var b in Model.Items)
     {
@@ -14,6 +14,7 @@
             <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title">@b.Title</h5>
+                    <img src="@(b.CoverImageUrl ?? "/images/covers/default.jpg")" alt="@b.Title cover" class="img-fluid" />
                     <p class="card-text text-muted">@b.Author<br />@b.Category?.Name</p>
 
                     @* NEW: overall availability of the book (Green / Orange / Red) *@
