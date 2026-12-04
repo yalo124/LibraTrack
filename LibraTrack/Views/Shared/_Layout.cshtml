@@ -33,7 +33,7 @@
                 <li><a asp-area="" asp-controller="Catalog" asp-action="Index">CATALOG</a></li>
                 @if (User.IsInRole("Admin") || User.IsInRole("Librarian"))
                 {
-                    <li><a asp-area="" asp-controller="QuickSearch" asp-action="Index">QUICK SEARCH</a></li>
+                    <li><a asp-area="" asp-controller="Dashboard" asp-action="Index">DASHBOARD</a></li>
                 }
             </ul>
 
