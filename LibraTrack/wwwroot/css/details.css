@@ -115,3 +115,7 @@
         animation: none;
     }
 }
+
+/* Book cover */
+.details-cover { display: block; width: 220px; max-width: 100%; aspect-ratio: 5 / 7;
+  object-fit: cover; border: 6px solid #800000; margin: 0 auto 20px; }
