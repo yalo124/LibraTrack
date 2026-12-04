@@ -1,6 +1,10 @@
 ﻿@model LibraTrack.Models.SearchResultViewModel
+@using LibraTrack.Models
 @{
     ViewData["Title"] = "Search";
+    var allTitles = (List<string>)ViewBag.AllTitles;
+    var randomBooks = (List<Book>)ViewBag.RandomBooks;
+
 }
 <link rel="stylesheet" href="~/css/search.css" />
 <div class="search-page">
@@ -10,8 +14,15 @@
     <form method="get" asp-controller="Search" asp-action="Index" class="row g-2 mb-4">
         <div class="col-12 col-md-5">
             <input type="text" name="keyword" value="@Model.Keyword" class="form-control"
-                placeholder="Book title, author or ISBN" />
+                placeholder="Book title, author or ISBN" list="bookSuggestions" autocomplete="off" />
+            <datalist id="bookSuggestions">
+                @foreach (var t in allTitles)
+                {
+                    <option value="@t"></option>
+                }
+            </datalist>
         </div>
+
         <div class="col-9 col-md-3">
             <select name="categoryId" class="form-select">
                 <option value="">All categories</option>
@@ -21,6 +32,7 @@
                 }
             </select>
         </div>
+
         <div class="col-3 col-md-2 d-grid">
             <button type="submit" class="btn btn-primary">Search</button>
         </div>
@@ -69,5 +81,21 @@
                 </ul>
             </nav>
         }
+    }
+
+    @if (randomBooks.Any())
+    {
+        <h2 class="h5 mt-5">You might like</h2>
+        <ul class="suggested-list">
+            @foreach (var b in randomBooks)
+            {
+                <li>
+                    <a asp-controller="Catalog" asp-action="Details" asp-route-id="@b.BookId">
+                        <strong>@b.Title</strong>
+                        <span>@b.Author &middot; @b.Category?.Name</span>
+                    </a>
+                </li>
+            }
+        </ul>
     }
 </div>

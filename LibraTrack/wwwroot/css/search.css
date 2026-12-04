@@ -116,3 +116,30 @@
 @media (prefers-reduced-motion: reduce) {
     .search-page { animation: none; }
 }
+
+.search-page .suggested-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+.search-page .suggested-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.2rem;
+    border-bottom: 4px solid var(--gold);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: var(--shadow);
+    color: var(--maroon);
+    text-decoration: none;
+    transition: 0.25s;
+}
+.search-page .suggested-list a:hover {
+    transform: translateY(-4px);
+    background: var(--maroon);
+    color: #fff;
+}
+.search-page .suggested-list span { font-size: 0.8rem; opacity: 0.8; }

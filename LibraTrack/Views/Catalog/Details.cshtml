@@ -4,73 +4,79 @@
 @{
     ViewData["Title"] = Model.Title;
 }
+<link rel="stylesheet" href="~/css/details.css" asp-append-version="true" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet" />
 
-<h1>@Model.Title</h1>
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">@TempData["Error"]</div>
-}
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">@TempData["Success"]</div>
-}
-<p class="text-muted">by @Model.Author | @Model.Category?.Name</p>
-@{  var avail = Model.GetAvailability(); }
-<p><span class="badge fs-6 @avail.Level.BadgeClass()">@avail.Message()</span></p>
+<div class="details-page">
 
-<dl class="row">
-    <dt class="col-sm-3">ISBN</dt>
-    <dd class="col-sm-9">@Model.ISBN</dd>
-
-    <dt class="col-sm-3">Publisher</dt>
-    <dd class="col-sm-9">@(Model.Publisher ?? "N/A")</dd>   @* nullable field: show N/A *@
-
-    <dt class="col-sm-3">Year</dt>
-    <dd class="col-sm-9">@(Model.PublicationYear?.ToString() ?? "N/A")</dd>
-</dl>
-
-<h5>Copies</h5>
-<table class="table table-sm">
-    <thead><tr><th>Barcode</th><th>Branch</th><th>Status</th></tr></thead>
-    <tbody>
-        @foreach (var c in Model.Copies)
-        {
-            <tr>
-                <td>@c.Barcode</td>
-                <td>@c.Branch</td>
-                @* NEW: per-copy badge. c.Status is the text (Available/Reserved/Borrowed), the color comes from the copy's level *@
-                <td><span class="badge @c.GetAvailability().BadgeClass()">@c.Status</span></td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-@if (User.Identity?.IsAuthenticated == true)
-{
-    var mine = ViewBag.MyReservation as LibraTrack.Models.Reservation;
-    var hasFree = Model.Copies.Any(c => !c.IsDeleted && c.Status == LibraTrack.Models.CopyStatus.Available);
-
-    if (mine == null)
+    <h1>@Model.Title</h1>
+    @if (TempData["Error"] != null)
     {
-        <form asp-controller="Reservations" asp-action="@(hasFree ? "Reserve" : "JoinWaitList")" method="post" class="d-inline">
-            <input type="hidden" name="bookId" value="@Model.BookId" />
-            <button type="submit" class="btn btn-primary">@(hasFree ? "Reserve" : "Join waitlist")</button>
-        </form>
+        <div class="alert alert-danger">@TempData["Error"]</div>
     }
-    else if (mine.Status == LibraTrack.Models.ReservationStatus.Pending)
+    @if (TempData["Success"] != null)
     {
-        <span class="badge bg-secondary fs-6 me-2">You are number @ViewBag.MyPosition in line</span>
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    <p class="text-muted">by @Model.Author | @Model.Category?.Name</p>
+    @{  var avail = Model.GetAvailability(); }
+    <p><span class="badge fs-6 @avail.Level.BadgeClass()">@avail.Message()</span></p>
+
+    <dl class="row">
+        <dt class="col-sm-3">ISBN</dt>
+        <dd class="col-sm-9">@Model.ISBN</dd>
+
+        <dt class="col-sm-3">Publisher</dt>
+        <dd class="col-sm-9">@(Model.Publisher ?? "N/A")</dd>   @* nullable field: show N/A *@
+
+        <dt class="col-sm-3">Year</dt>
+        <dd class="col-sm-9">@(Model.PublicationYear?.ToString() ?? "N/A")</dd>
+    </dl>
+
+    <h5>Copies</h5>
+    <table class="table table-sm">
+        <thead><tr><th>Barcode</th><th>Branch</th><th>Status</th></tr></thead>
+        <tbody>
+            @foreach (var c in Model.Copies)
+            {
+                <tr>
+                    <td>@c.Barcode</td>
+                    <td>@c.Branch</td>
+                    @* NEW: per-copy badge. c.Status is the text (Available/Reserved/Borrowed), the color comes from the copy's level *@
+                    <td><span class="badge @c.GetAvailability().BadgeClass()">@c.Status</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        var mine = ViewBag.MyReservation as LibraTrack.Models.Reservation;
+        var hasFree = Model.Copies.Any(c => !c.IsDeleted && c.Status == LibraTrack.Models.CopyStatus.Available);
+
+        if (mine == null)
+        {
+            <form asp-controller="Reservations" asp-action="@(hasFree ? "Reserve" : "JoinWaitList")" method="post" class="d-inline">
+                <input type="hidden" name="bookId" value="@Model.BookId" />
+                <button type="submit" class="btn btn-primary">@(hasFree ? "Reserve" : "Join waitlist")</button>
+            </form>
+        }
+        else if (mine.Status == LibraTrack.Models.ReservationStatus.Pending)
+        {
+            <span class="badge bg-secondary fs-6 me-2">You are number @ViewBag.MyPosition in line</span>
+        }
+        else
+        {
+            <span class="badge bg-success fs-6 me-2">Reserved for you. Pick up by @mine.ExpiryDate?.ToString("MMM d")</span>
+        }
     }
     else
     {
-        <span class="badge bg-success fs-6 me-2">Reserved for you. Pick up by @mine.ExpiryDate?.ToString("MMM d")</span>
+        <!-- Guest: send to Login, and return to this page afterwards -->
+        <a class="btn btn-outline-primary" asp-area="Identity" asp-page="/Account/Login"
+           asp-route-returnUrl="@Context.Request.Path">Log in to reserve</a>
     }
-}
-else
-{
-    <!-- Guest: send to Login, and return to this page afterwards -->
-    <a class="btn btn-outline-primary" asp-area="Identity" asp-page="/Account/Login"
-       asp-route-returnUrl="@Context.Request.Path">Log in to reserve</a>
-}
 
-<a asp-action="Index" class="btn btn-secondary">Back to catalog</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to catalog</a>
+
+</div>

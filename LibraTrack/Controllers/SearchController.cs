@@ -48,6 +48,19 @@ public class SearchController : Controller
             TotalResults = total
         };
 
+        ViewBag.RandomBooks = await _context.Books.AsNoTracking()
+            .Where(b => !b.IsDeleted)
+            .Include(b => b.Category)
+            .OrderBy(b => Guid.NewGuid())
+            .Take(4)
+            .ToListAsync();
+
+        ViewBag.AllTitles = await _context.Books.AsNoTracking()
+            .Where(b => !b.IsDeleted)
+            .OrderBy(b => b.Title)
+            .Select(b => b.Title)
+            .ToListAsync();
+
         return View(vm);
     }
 
