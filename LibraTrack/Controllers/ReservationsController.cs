@@ -11,7 +11,7 @@ namespace LibraTrack.Controllers;
 public class ReservationsController : Controller
 {
     private const int MaxActiveReservation = 2;
-    private const int PickupDays = 3;
+    private const int PickupDays = 1;
 
     private readonly ApplicationDbContext _context;
     public ReservationsController(ApplicationDbContext context) => _context = context;
