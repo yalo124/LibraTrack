@@ -5,7 +5,7 @@
 namespace LibraTrack.Migrations
 {
     /// <inheritdoc />
-    public partial class AddNewCovers : Migration
+    public partial class something : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -16,6 +16,13 @@ namespace LibraTrack.Migrations
                 keyValue: 103,
                 column: "CoverImageUrl",
                 value: "/images/CoverImage/Introduction to engineering technology.jpg");
+
+            migrationBuilder.UpdateData(
+                table: "Books",
+                keyColumn: "BookId",
+                keyValue: 128,
+                column: "CoverImageUrl",
+                value: "/images/CoverImage/java.png");
 
             migrationBuilder.UpdateData(
                 table: "Books",
@@ -34,6 +41,13 @@ namespace LibraTrack.Migrations
                 keyValue: 103,
                 column: "CoverImageUrl",
                 value: "/images/CoverImage/");
+
+            migrationBuilder.UpdateData(
+                table: "Books",
+                keyColumn: "BookId",
+                keyValue: 128,
+                column: "CoverImageUrl",
+                value: "/images/CoverImage/java.jpg");
 
             migrationBuilder.UpdateData(
                 table: "Books",

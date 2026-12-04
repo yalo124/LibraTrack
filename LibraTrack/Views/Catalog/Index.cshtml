@@ -1,44 +1,96 @@
-﻿@* Tells Razor what data the controller sent: one page of books (PagedResult<Book>) *@
-@model LibraTrack.ViewModels.PagedResult<LibraTrack.Models.Book>
+﻿@model LibraTrack.ViewModels.PagedResult<LibraTrack.Models.Book>
 @{
     ViewData["Title"] = "Catalog";
+    var categories = new[] { "Computer Science", "Mathematics", "Engineering", "Literature", "Research" };
 }
 
-<h1>Catalog</h1>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" />
+<link rel="stylesheet" href="~/css/catalog.css" asp-append-version="true" />
 
-@* Bootstrap grid: 2 column on phones, 4 on tablets, 6 on large screens *@
-<div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3">
-    @foreach (var b in Model.Items)
-    {
-        <div class="col">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">@b.Title</h5>
-                    <img src="@(b.CoverImageUrl ?? "/images/covers/default.jpg")" alt="@b.Title cover" class="img-fluid" />
-                    <p class="card-text text-muted">@b.Author<br />@b.Category?.Name</p>
+<div class="catalog-page">
+    <div class="catalog-heading">
+        <h1>Explore Our Book Collection</h1>
+        <p>Discover books, find references, and explore knowledge in one place.</p>
+    </div>
 
-                    @* NEW: overall availability of the book (Green / Orange / Red) *@
-                    @{
-                        var avail = b.GetAvailability();
-                    }
-                    <p><span class="badge @avail.Level.BadgeClass()">@avail.Message()</span></p>
+    <input type="text" id="bookSearch" class="catalog-search" placeholder="Search by title, author, or subject..." />
 
-                    <a asp-action="Details" asp-route-id="@b.BookId" class="btn btn-sm btn-primary">Details</a>
-                </div>
-            </div>
-        </div>
-    }
+    <p class="section-title">Browse Categories</p>
+    <div class="category-list">
+        <button type="button" class="category-btn active" data-category="">All Books</button>
+        @foreach (var c in categories)
+        {
+            <button type="button" class="category-btn" data-category="@c">@c</button>
+        }
+        @foreach (var c in Model.Items.Select(b => b.Category?.Name).Where(n => n != null && !categories.Contains(n)).Distinct())
+        {
+            <button type="button" class="category-btn extra-category" data-category="@c" hidden>@c</button>
+        }
+        <button type="button" id="viewMore" class="view-more">View More</button>
+    </div>
+
+    <p class="section-title">Featured Books</p>
+    <div class="book-grid">
+        @foreach (var b in Model.Items)
+        {
+            var avail = b.GetAvailability();
+            var cover = string.IsNullOrWhiteSpace(b.CoverImageUrl) ? "/images/covers/default.svg" : b.CoverImageUrl;
+
+            <a asp-action="Details" asp-route-id="@b.BookId" class="book-item"
+               data-category="@b.Category?.Name" data-search="@b.Title @b.Author @b.Category?.Name">
+                <img src="@cover" alt="@b.Title cover" class="book-cover" />
+                <p class="book-title">@b.Title</p>
+                <p class="book-author">- @b.Author</p>
+                <span class="badge @avail.Level.BadgeClass()">@avail.Message()</span>
+            </a>
+        }
+    </div>
+    <p id="noBooks" hidden>No books found.</p>
+
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)">Previous</a>
+            </li>
+            <li class="page-item disabled"><span class="page-link">Page @Model.Page of @Model.TotalPages</span></li>
+            <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
 </div>
 
-@* Pager: uses the HasPrevious / HasNext / Page values from PagedResult *@
-<nav class="mt-3">
-    <ul class="pagination">
-        <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
-            <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)">Previous</a>
-        </li>
-        <li class="page-item disabled"><span class="page-link">Page @Model.Page of @Model.TotalPages</span></li>
-        <li class="page-item @(Model.HasNext ? "" : "disabled")">
-            <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)">Next</a>
-        </li>
-    </ul>
-</nav>
+<script>
+    const search = document.getElementById('bookSearch');
+    const buttons = document.querySelectorAll('.category-btn');
+    const viewMore = document.getElementById('viewMore');
+    let category = '';
+
+    function filterBooks() {
+        const text = search.value.trim().toLowerCase();
+        let shown = 0;
+        document.querySelectorAll('.book-item').forEach(book => {
+            const match = (!category || book.dataset.category === category)
+                && book.dataset.search.toLowerCase().includes(text);
+            book.hidden = !match;
+            if (match) shown++;
+        });
+        document.getElementById('noBooks').hidden = shown > 0;
+    }
+
+    buttons.forEach(button => button.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        category = button.dataset.category;
+        filterBooks();
+    }));
+    search.addEventListener('input', filterBooks);
+
+    viewMore.addEventListener('click', () => {
+        const extras = document.querySelectorAll('.extra-category');
+        extras.forEach(button => button.hidden = !button.hidden);
+        const open = [...extras].some(button => !button.hidden);
+        viewMore.textContent = open ? 'View Less' : 'View More';
+        viewMore.classList.toggle('open', open);
+    });
+</script>

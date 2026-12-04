@@ -37,6 +37,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "G.S. Sawhney",
                 ISBN = "978-8120337763",
                 CategoryId = 2,
+                Publisher = "PHI Learning Pvt. Ltd.",
+                PublicationYear = 2009,
                 CoverImageUrl = "/images/CoverImage/Fundamentals of Mechanical Engineering 2nd edition.jpg",
                 IsFeatured = false
             },
@@ -47,6 +49,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Saeed Moaveni",
                 ISBN = "978-0357684429",
                 CategoryId = 2,
+                Publisher = "Cengage Learning",
+                PublicationYear = 2023,
                 CoverImageUrl = "/images/CoverImage/Engineering fundamentals 7th edition.jpg",
                 IsFeatured = false
             },
@@ -57,6 +61,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Robert J. Pond, Jeffrey L. Rankinen",
                 ISBN = "978-0132840118",
                 CategoryId = 2,
+                Publisher = "Pearson",
+                PublicationYear = 2013,
                 CoverImageUrl = "/images/CoverImage/Introduction to engineering technology.jpg",
                 IsFeatured = false
             },
@@ -67,8 +73,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "David M. Himmelblau, James B. Riggs",
                 ISBN = "978-1292440965",
                 CategoryId = 2,
+                Publisher = "Pearson",
+                PublicationYear = 2023,
                 CoverImageUrl = "/images/CoverImage/Basic Principles in chemical engineering.jpg",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -77,6 +85,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "James Lance",
                 ISBN = "978-1492981541",
                 CategoryId = 2,
+                Publisher = "CreateSpace Independent Publishing Platform",
+                PublicationYear = 2013,
                 CoverImageUrl = "/images/CoverImage/Basic Principles in chemical engineering.jpg",
                 IsFeatured = false
             },
@@ -87,8 +97,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Keith Marchildon, David Mody",
                 ISBN = "978-1394203840",
                 CategoryId = 2,
+                Publisher = "Wiley",
+                PublicationYear = 2025,
                 CoverImageUrl = "/images/CoverImage/practical chemical engineers.jpg",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -97,6 +109,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "M Rashad Islam, A K M Monayem H Mazumder, Mahbub Ahmed",
                 ISBN = "978-1032255613",
                 CategoryId = 2,
+                Publisher = "CRC Press",
+                PublicationYear = 2022,
                 CoverImageUrl = "/images/CoverImage/Engineering dynamics.jpg",
                 IsFeatured = false
             },
@@ -107,8 +121,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "M. P. Poonia, S. C. Sharma",
                 ISBN = "978-9386173331",
                 CategoryId = 2,
+                Publisher = "Khanna Publishing House",
+                PublicationYear = 2019,
                 CoverImageUrl = "/images/CoverImage/Basic mechanical engineering.jpg",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -117,6 +133,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Pradeep Jain, A.P. Gautam, Ankita Maheshwari",
                 ISBN = "978-9386173478",
                 CategoryId = 2,
+                Publisher = "Khanna Publishing House",
+                PublicationYear = 2018,
                 CoverImageUrl = "/images/CoverImage/Engineering graphics and design.jpg",
                 IsFeatured = false
             },
@@ -127,6 +145,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Strimel, Grubbs, Wright",
                 ISBN = "979-8888173992",
                 CategoryId = 2,
+                Publisher = "Goodheart-Willcox",
+                PublicationYear = 2025,
                 CoverImageUrl = "/images/CoverImage/Foundations of engTech.jpg",
                 IsFeatured = false
             },
@@ -137,8 +157,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Karen Lee Hansen, Kent E. Zenobia",
                 ISBN = "978-1119739791",
                 CategoryId = 2,
+                Publisher = "Wiley",
+                PublicationYear = 2024,
                 CoverImageUrl = "/images/CoverImage/Civil engineer's handbook.jpg",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -147,6 +169,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Sharad Chandra Rajpoot, Mohammad Arsh Khan, Nitesh Kumar Sharma",
                 ISBN = "978-1-913482-63-3",
                 CategoryId = 2,
+                Publisher = "Rubicon Publications",
+                PublicationYear = 2021,
                 CoverImageUrl = "/images/CoverImage/Basic electronics.jpg",
                 IsFeatured = false
             },
@@ -157,8 +181,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "R.C. Hibbeler",
                 ISBN = "978-1292444048",
                 CategoryId = 2,
+                Publisher = "Pearson Education Limited",
+                PublicationYear = 2022,
                 CoverImageUrl = "/images/CoverImage/Engineering mechanics.jpg",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -167,6 +193,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "John R. Reisel",
                 ISBN = "978-1337711197",
                 CategoryId = 2,
+                Publisher = "Cengage Learning",
+                PublicationYear = 2022,
                 CoverImageUrl = "/images/CoverImage/engineering thermodynamics.jpg",
                 IsFeatured = false
             },
@@ -177,6 +205,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "David Farley",
                 ISBN = "978-0137314911",
                 CategoryId = 2,
+                Publisher = "Addison-Wesley Professional",
+                PublicationYear = 2021,
                 CoverImageUrl = "/images/CoverImage/ModernSoftwareEngineeringBook.jpg",
                 IsFeatured = false
             },
@@ -187,8 +217,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Tom Johnson",
                 ISBN = "979-8390289273",
                 CategoryId = 1,
+                Publisher = "Technotech Publishing",
+                PublicationYear = 2026,
                 CoverImageUrl = "/images/CoverImage/TheComputerScience.jpg",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -197,8 +229,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Zach Codings",
                 ISBN = "978-1671532908",
                 CategoryId = 1,
+                Publisher = "Independently published",
+                PublicationYear = 2019,
                 CoverImageUrl = "/images/CoverImage/computer programming and cyber.jpg",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -207,8 +241,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Michael Freeman, Joel Ross",
                 ISBN = "978-93-89552-92-8",
                 CategoryId = 1,
+                Publisher = "Addison-Wesley Professional / Pearson",
+                PublicationYear = 2018,
                 CoverImageUrl = "/images/CoverImage/programming skills.jpg",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -217,6 +253,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Alexander Bell",
                 ISBN = "978-1075569982",
                 CategoryId = 1,
+                Publisher = "Independently published",
+                PublicationYear = 2019,
                 CoverImageUrl = "/images/CoverImage/computer programming.jpg",
                 IsFeatured = false
             },
@@ -227,6 +265,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Emily Jones",
                 ISBN = "978-1639892242",
                 CategoryId = 1,
+                Publisher = "States Academic Press",
+                PublicationYear = 2022,
                 CoverImageUrl = "/images/CoverImage/fundamentals of computer programming.jpg",
                 IsFeatured = false
             },
@@ -237,6 +277,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein",
                 ISBN = "978-0-262-03384-8",
                 CategoryId = 1,
+                Publisher = "MIT Press",
+                PublicationYear = 2009,
                 CoverImageUrl = "/images/CoverImage/algorithms.jpg",
                 IsFeatured = false
             },
@@ -247,6 +289,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Eric Lengyel",
                 ISBN = "978-1435458864",
                 CategoryId = 1,
+                Publisher = "Cengage Learning / Course Technology Press",
+                PublicationYear = 2011,
                 CoverImageUrl = "/images/CoverImage/mathematicsfor3d.jpg",
                 IsFeatured = false
             },
@@ -257,8 +301,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Dr. Svetlin Nakov",
                 ISBN = "978-619-00-0902-3",
                 CategoryId = 1,
+                Publisher = "Faber Publishing",
+                PublicationYear = 2019,
                 CoverImageUrl = "/images/CoverImage/csharp.png",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -267,6 +313,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Simon Long",
                 ISBN = "9781912047659",
                 CategoryId = 1,
+                Publisher = "Raspberry Pi Press",
+                PublicationYear = 2019,
                 CoverImageUrl = "/images/CoverImage/cgui.png",
                 IsFeatured = false
             },
@@ -277,8 +325,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Bjarne Stroustrup",
                 ISBN = "0138308683",
                 CategoryId = 1,
+                Publisher = "Addison-Wesley Professional",
+                PublicationYear = 2024,
                 CoverImageUrl = "/images/CoverImage/programming 3rd edition.jpg",
-                IsFeatured = false
+                IsFeatured = true
             },
             new Book
             {
@@ -287,6 +337,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Motopeda Oluyide",
                 ISBN = "978-1774697658",
                 CategoryId = 1,
+                Publisher = "Toronto Academic Press",
+                PublicationYear = 2024,
                 CoverImageUrl = "/images/CoverImage/introduction to cs.jpg",
                 IsFeatured = false
             },
@@ -297,6 +349,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Marijn Haverbeke",
                 ISBN = "978-1593279509",
                 CategoryId = 1,
+                Publisher = "No Starch Press",
+                PublicationYear = 2018,
                 CoverImageUrl = "/images/CoverImage/javascript.jpg",
                 IsFeatured = false
             },
@@ -307,7 +361,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Svetlin Nakov, PhD",
                 ISBN = "978-619-00-1402-7",
                 CategoryId = 1,
-                CoverImageUrl = "/images/CoverImage/java.jpg",
+                Publisher = "Faber Publishing",
+                PublicationYear = 2021,
+                CoverImageUrl = "/images/CoverImage/java.png",
                 IsFeatured = false
             },
             new Book
@@ -317,6 +373,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Joshua Crotts",
                 ISBN = "978-1604271997",
                 CategoryId = 1,
+                Publisher = "J. Ross Publishing",
+                PublicationYear = 2023,
                 CoverImageUrl = "/images/CoverImage/principles of computer science.jpg",
                 IsFeatured = false
             },
@@ -327,8 +385,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 Author = "Svetlin Nakov, PhD",
                 ISBN = "978-619-00-1403-4",
                 CategoryId = 1,
+                Publisher = "Faber Publishing",
+                PublicationYear = 2021,
                 CoverImageUrl = "/images/CoverImage/pythonprogamming.png",
-                IsFeatured = false
+                IsFeatured = true
             }
         );
 

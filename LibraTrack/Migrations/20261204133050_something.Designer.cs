@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LibraTrack.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261204131036_AddNewCovers")]
-    partial class AddNewCovers
+    [Migration("20261204133050_something")]
+    partial class something
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -462,7 +462,7 @@ namespace LibraTrack.Migrations
                             BookId = 128,
                             Author = "Svetlin Nakov, PhD",
                             CategoryId = 1,
-                            CoverImageUrl = "/images/CoverImage/java.jpg",
+                            CoverImageUrl = "/images/CoverImage/java.png",
                             ISBN = "978-619-00-1402-7",
                             IsDeleted = false,
                             IsFeatured = false,

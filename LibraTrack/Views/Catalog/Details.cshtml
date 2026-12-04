@@ -9,6 +9,9 @@
 
 <div class="details-page">
 
+    <img src="@(string.IsNullOrWhiteSpace(Model.CoverImageUrl) ? "/images/covers/default.svg" : Model.CoverImageUrl)"
+         alt="@Model.Title cover" class="details-cover" />
+
     <h1>@Model.Title</h1>
     @if (TempData["Error"] != null)
     {

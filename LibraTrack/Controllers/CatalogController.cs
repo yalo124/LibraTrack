@@ -12,7 +12,7 @@ namespace LibraTrack.Controllers;
 public class CatalogController : Controller
 {
     private readonly ApplicationDbContext _db;
-    private const int PageSize = 5;   // books per page, temporarily set to 1 for testing due to low current low number of books in the DB
+    private const int PageSize = 30;   // books per page
 
     public CatalogController(ApplicationDbContext db) => _db = db;
 

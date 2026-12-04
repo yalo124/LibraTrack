@@ -166,6 +166,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-8120337763",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2009,
+                            Publisher = "PHI Learning Pvt. Ltd.",
                             Title = "Fundamentals of Mechanical Engineering 2nd Edition"
                         },
                         new
@@ -177,6 +179,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-0357684429",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2023,
+                            Publisher = "Cengage Learning",
                             Title = "Engineering Fundamentals 7th Edition"
                         },
                         new
@@ -188,6 +192,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-0132840118",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2013,
+                            Publisher = "Pearson",
                             Title = "Introduction to Engineering Technology 8th Edition"
                         },
                         new
@@ -198,7 +204,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/Basic Principles in chemical engineering.jpg",
                             ISBN = "978-1292440965",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2023,
+                            Publisher = "Pearson",
                             Title = "Basic Principles and Calculations in Chemical Engineering 9th Edition"
                         },
                         new
@@ -210,6 +218,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1492981541",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2013,
+                            Publisher = "CreateSpace Independent Publishing Platform",
                             Title = "The Beginner's Guide to Engineering: Computer Engineering"
                         },
                         new
@@ -220,7 +230,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/practical chemical engineers.jpg",
                             ISBN = "978-1394203840",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2025,
+                            Publisher = "Wiley",
                             Title = "Practical Process Design for Chemical Engineers"
                         },
                         new
@@ -232,6 +244,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1032255613",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2022,
+                            Publisher = "CRC Press",
                             Title = "Engineering Dynamics"
                         },
                         new
@@ -242,7 +256,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/Basic mechanical engineering.jpg",
                             ISBN = "978-9386173331",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2019,
+                            Publisher = "Khanna Publishing House",
                             Title = "Basic Mechanical Engineering"
                         },
                         new
@@ -254,6 +270,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-9386173478",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2018,
+                            Publisher = "Khanna Publishing House",
                             Title = "Engineering Graphics and Design"
                         },
                         new
@@ -265,6 +283,8 @@ namespace LibraTrack.Migrations
                             ISBN = "979-8888173992",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2025,
+                            Publisher = "Goodheart-Willcox",
                             Title = "Foundations of Engineering & Technology 8th Edition"
                         },
                         new
@@ -275,7 +295,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/Civil engineer's handbook.jpg",
                             ISBN = "978-1119739791",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2024,
+                            Publisher = "Wiley",
                             Title = "Civil Engineer's Handbook of Professional Practice 2nd Edition"
                         },
                         new
@@ -287,6 +309,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1-913482-63-3",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2021,
+                            Publisher = "Rubicon Publications",
                             Title = "Basic Electronics & Electrical Engineering"
                         },
                         new
@@ -297,7 +321,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/Engineering mechanics.jpg",
                             ISBN = "978-1292444048",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2022,
+                            Publisher = "Pearson Education Limited",
                             Title = "Engineering Mechanics Statics 15th Edition in SI Units"
                         },
                         new
@@ -309,6 +335,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1337711197",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2022,
+                            Publisher = "Cengage Learning",
                             Title = "Principles of Engineering Thermodynamics 2nd Edition"
                         },
                         new
@@ -320,6 +348,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-0137314911",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2021,
+                            Publisher = "Addison-Wesley Professional",
                             Title = "Modern Software Engineering"
                         },
                         new
@@ -330,7 +360,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/TheComputerScience.jpg",
                             ISBN = "979-8390289273",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2026,
+                            Publisher = "Technotech Publishing",
                             Title = "The Computer Science Book 2nd Edition"
                         },
                         new
@@ -341,7 +373,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/computer programming and cyber.jpg",
                             ISBN = "978-1671532908",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2019,
+                            Publisher = "Independently published",
                             Title = "Computer Programming and Cyber Security for Beginners"
                         },
                         new
@@ -352,7 +386,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/programming skills.jpg",
                             ISBN = "978-93-89552-92-8",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2018,
+                            Publisher = "Addison-Wesley Professional / Pearson",
                             Title = "Programming Skills for Data Science"
                         },
                         new
@@ -364,6 +400,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1075569982",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2019,
+                            Publisher = "Independently published",
                             Title = "Computer Programming"
                         },
                         new
@@ -375,6 +413,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1639892242",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2022,
+                            Publisher = "States Academic Press",
                             Title = "Fundamentals of Computer Programming"
                         },
                         new
@@ -386,6 +426,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-0-262-03384-8",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2009,
+                            Publisher = "MIT Press",
                             Title = "Introduction to Algorithms 3rd Edition"
                         },
                         new
@@ -397,6 +439,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1435458864",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2011,
+                            Publisher = "Cengage Learning / Course Technology Press",
                             Title = "Mathematics for 3D Game Programming and Computer Graphics 3rd Edition"
                         },
                         new
@@ -407,7 +451,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/csharp.png",
                             ISBN = "978-619-00-0902-3",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2019,
+                            Publisher = "Faber Publishing",
                             Title = "Programming Basics with C#"
                         },
                         new
@@ -419,6 +465,8 @@ namespace LibraTrack.Migrations
                             ISBN = "9781912047659",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2019,
+                            Publisher = "Raspberry Pi Press",
                             Title = "An Introduction to C & GUI Programming"
                         },
                         new
@@ -429,7 +477,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/programming 3rd edition.jpg",
                             ISBN = "0138308683",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2024,
+                            Publisher = "Addison-Wesley Professional",
                             Title = "Programming Principles and Practice Using C++ 3rd Edition"
                         },
                         new
@@ -441,6 +491,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1774697658",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2024,
+                            Publisher = "Toronto Academic Press",
                             Title = "Introduction to Computer Science"
                         },
                         new
@@ -452,6 +504,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1593279509",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2018,
+                            Publisher = "No Starch Press",
                             Title = "Eloquent Javascript 3rd Edition"
                         },
                         new
@@ -459,10 +513,12 @@ namespace LibraTrack.Migrations
                             BookId = 128,
                             Author = "Svetlin Nakov, PhD",
                             CategoryId = 1,
-                            CoverImageUrl = "/images/CoverImage/java.jpg",
+                            CoverImageUrl = "/images/CoverImage/java.png",
                             ISBN = "978-619-00-1402-7",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2021,
+                            Publisher = "Faber Publishing",
                             Title = "Programming Basics with Java"
                         },
                         new
@@ -474,6 +530,8 @@ namespace LibraTrack.Migrations
                             ISBN = "978-1604271997",
                             IsDeleted = false,
                             IsFeatured = false,
+                            PublicationYear = 2023,
+                            Publisher = "J. Ross Publishing",
                             Title = "Principles of Computer Science"
                         },
                         new
@@ -484,7 +542,9 @@ namespace LibraTrack.Migrations
                             CoverImageUrl = "/images/CoverImage/pythonprogamming.png",
                             ISBN = "978-619-00-1403-4",
                             IsDeleted = false,
-                            IsFeatured = false,
+                            IsFeatured = true,
+                            PublicationYear = 2021,
+                            Publisher = "Faber Publishing",
                             Title = "Programming Basics with Python"
                         });
                 });
