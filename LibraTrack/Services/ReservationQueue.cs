@@ -1,12 +1,11 @@
 ﻿using LibraTrack.Data;
 using LibraTrack.Models;
 using Microsoft.EntityFrameworkCore;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace LibraTrack.Services;
 public class ReservationQueue
 {
-    private const int PickupDays = 3;
+    private const int PickupDays = 1;
     private readonly ApplicationDbContext _context;
     public ReservationQueue(ApplicationDbContext context) => _context = context;
 

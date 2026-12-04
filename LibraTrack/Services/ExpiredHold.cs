@@ -29,7 +29,7 @@ public class ExpiredHold : BackgroundService
                 _logger.LogError(ex, "Releasing expired holds failed. Will retry next cycle.");
             }
 
-            await Task.Delay(TimeSpan.FromMinutes(3), stoppingToken);
+            await Task.Delay(TimeSpan.FromMinutes(5), stoppingToken);
         }
     }
 }
