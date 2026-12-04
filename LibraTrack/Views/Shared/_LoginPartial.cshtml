@@ -5,6 +5,10 @@
 <ul class="lt-auth-links">
     @if (SignInManager.IsSignedIn(User))
     {
+
+        <li class="lt-bell-item">
+            @await Component.InvokeAsync("NotificationBell")
+        </li>
         <li>
             <a class="lt-nav-login" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">ACCOUNT</a>
         </li>

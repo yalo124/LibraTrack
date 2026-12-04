@@ -97,6 +97,21 @@ body.lt-body {
         }
 
 /* Right-aligned Login & Sign Up */
+.lt-navbar .lt-auth-links .lt-bell-item a.lt-nav-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.35rem;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.05rem;
+}
+
+    .lt-navbar .lt-auth-links .lt-bell-item a.lt-nav-login:hover {
+        background: var(--cream);
+    }
+
 .lt-nav-auth {
     margin-left: auto;
     padding-left: 1.25rem;
