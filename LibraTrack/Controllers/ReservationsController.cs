@@ -141,7 +141,7 @@ public class ReservationsController : Controller
 
         if (await _context.Borrowings.AnyAsync(b => b.UserId == userId && b.ReturnDate == null && b.Copy!.BookId == bookId))
         {
-            return "You are currently borrowing this book"; // check if the user already have the book and tried to reserve the same book
+            return "You are currently borrowing this book"; //check if the user already have the book and tried to reserve the same book
         }
 
 
