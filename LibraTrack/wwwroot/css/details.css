@@ -126,3 +126,21 @@
     border: 6px solid #800000;
     margin: 0 auto 20px;
 }
+
+.details-page .table {
+    max-width: 650px;
+}
+
+.details-page .table th:first-child,
+.details-page .table td:first-child {
+    padding-left: 1.5rem;
+}
+
+.details-page .table th:last-child,
+.details-page .table td:last-child {
+    padding-right: 1.5rem;
+}
+
+.details-page .table {
+    border-radius: 0.8rem;
+}
