@@ -466,6 +466,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<Reservation>().HasIndex(r => new { r.Status, r.ExpiryDate });
         builder.Entity<Reservation>().HasIndex(r => new { r.BookId, r.Status, r.ReservedDate });
         builder.Entity<Reservation>().HasIndex(r => new { r.UserId, r.Status });
+        builder.Entity<Reservation>().Property(r => r.Status).HasConversion<string>().HasMaxLength(20);
+
+        builder.Entity<BookCopy>().Property(c => c.Status).HasConversion<string>().HasMaxLength(20);
+        builder.Entity<Notification>().Property(n => n.Type).HasConversion<string>().HasMaxLength(20);
 
     }
 }
