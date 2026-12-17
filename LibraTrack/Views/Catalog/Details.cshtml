@@ -61,10 +61,40 @@
 
         if (mine == null)
         {
-            <form asp-controller="Reservations" asp-action="@(hasFree ? "Reserve" : "JoinWaitList")" method="post" class="d-inline">
-                <input type="hidden" name="bookId" value="@Model.BookId" />
-                <button type="submit" class="btn btn-primary">@(hasFree ? "Reserve" : "Join waitlist")</button>
-            </form>
+            <!-- This button only opens the pop-up. It no longer sends anything -->
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reserveModal">
+                @(hasFree ? "Reserve" : "Join waitlist")
+            </button>
+
+            <div class="modal fade" id="reserveModal" tabindex="-1" aria-labelledby="reserveModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="reserveModalLabel">@(hasFree ? "Confirm reservation" : "Confirm waitlist")</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            @if (hasFree)
+                            {
+                                <p class="mb-0">Reserve <strong>@Model.Title</strong>? A copy will be held for you for 24 hours. Please pick it up before then.</p>
+                            }
+                            else
+                            {
+                                <p class="mb-0">No copy is free right now. Join the waitlist for <strong>@Model.Title</strong>? You will be notified when a copy is ready.</p>
+                            }
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <!-- The real form: the same action and hidden bookId as before, now inside the pop-up -->
+                            <form asp-controller="Reservations" asp-action="@(hasFree ? "Reserve" : "JoinWaitList")" method="post"
+                                  class="d-inline" onsubmit="this.querySelector('button').disabled = true">
+                                <input type="hidden" name="bookId" value="@Model.BookId" />
+                                <button type="submit" class="btn btn-primary">Confirm</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
         }
         else if (mine.Status == LibraTrack.Models.ReservationStatus.Pending)
         {
