@@ -1,7 +1,6 @@
 ﻿@model LibraTrack.ViewModels.PagedResult<LibraTrack.Models.Book>
 @{
     ViewData["Title"] = "Catalog";
-    var categories = new[] { "Engineering", "Literature", "Research" };
 }
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" />
@@ -15,16 +14,12 @@
 
     <p class="section-title">Browse Categories</p>
     <div class="category-list">
-        <button type="button" class="category-btn active" data-category="">All Books</button>
-        @foreach (var c in categories)
+        <a asp-action="Index" class="category-btn @(Model.CategoryId == null ? "active" : "")">All Books</a>
+        @foreach (var c in Model.Categories)
         {
-            <button type="button" class="category-btn" data-category="@c">@c</button>
+            <a asp-action="Index" asp-route-categoryId="@c.CategoryId"
+               class="category-btn @(Model.CategoryId == c.CategoryId ? "active" : "")">@c.Name</a>
         }
-        @foreach (var c in Model.Items.Select(b => b.Category?.Name).Where(n => n != null && !categories.Contains(n)).Distinct())
-        {
-            <button type="button" class="category-btn extra-category" data-category="@c" hidden>@c</button>
-        }
-        <button type="button" id="viewMore" class="view-more">View More</button>
     </div>
 
     <p class="section-title">Featured Books</p>
@@ -34,8 +29,7 @@
             var avail = b.GetAvailability();
             var cover = string.IsNullOrWhiteSpace(b.CoverImageUrl) ? "/images/covers/default.svg" : b.CoverImageUrl;
 
-            <a asp-action="Details" asp-route-id="@b.BookId" class="book-item"
-               data-category="@b.Category?.Name" data-search="@b.Title @b.Author @b.Category?.Name">
+            <a asp-action="Details" asp-route-id="@b.BookId" class="book-item">
                 <img src="@cover" alt="@b.Title cover" class="book-cover" />
                 <p class="book-title">@b.Title</p>
                 <p class="book-author">- @b.Author</p>
@@ -43,52 +37,21 @@
             </a>
         }
     </div>
-    <p id="noBooks" hidden>No books found.</p>
+
+    @if (!Model.Items.Any())
+    {
+        <p>No books found.</p>
+    }
 
     <nav class="mt-4">
         <ul class="pagination justify-content-center">
             <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
-                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)">Previous</a>
+                <a class="page-link" asp-action="Index" asp-route-categoryId="@Model.CategoryId" asp-route-page="@(Model.Page - 1)">Previous</a>
             </li>
             <li class="page-item disabled"><span class="page-link">Page @Model.Page of @Model.TotalPages</span></li>
             <li class="page-item @(Model.HasNext ? "" : "disabled")">
-                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)">Next</a>
+                <a class="page-link" asp-action="Index" asp-route-categoryId="@Model.CategoryId" asp-route-page="@(Model.Page + 1)">Next</a>
             </li>
         </ul>
     </nav>
 </div>
-
-<script>
-    const buttons = document.querySelectorAll('.category-btn');
-    const viewMore = document.getElementById('viewMore');
-    const noBooks = document.getElementById('noBooks');
-    let category = '';
-
-    function filterBooks() {
-        let shown = 0;
-        const books = document.querySelectorAll('.book-item');
-        books.forEach(book => {
-            const match = !category || book.getAttribute('data-category') === category;
-            book.toggleAttribute('hidden', !match);
-            if (match) shown++;
-        });
-        if (noBooks) noBooks.hidden = shown > 0;
-    }
-
-    buttons.forEach(button => button.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        button.classList.add('active');
-        category = button.getAttribute('data-category') ?? '';
-        filterBooks();
-    }));
-
-    if (viewMore) {
-        viewMore.addEventListener('click', () => {
-            const extras = document.querySelectorAll('.extra-category');
-            extras.forEach(button => button.toggleAttribute('hidden'));
-            const open = [...extras].some(button => !button.hasAttribute('hidden'));
-            viewMore.textContent = open ? 'View Less' : 'View More';
-            viewMore.classList.toggle('open', open);
-        });
-    }
-</script>
