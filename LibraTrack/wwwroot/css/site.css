@@ -1,4 +1,4 @@
-/* ===== DESIGN TOKENS ===== */
+/* ===== DESIGN===== */
 :root {
     --maroon: #430615;
     --maroon-light: #751b39;
@@ -1301,3 +1301,119 @@ select.lt-field {
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== BORROW / RETURN RECEIPT ===== */
+.lt-receipt-wrap {
+    padding: 2.5rem 1rem;
+}
+
+.lt-receipt-card {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--cream);
+    border-top: 6px solid var(--gold);
+    border-radius: 1.15rem;
+    box-shadow: 0 10px 28px rgba(67, 6, 21, 0.14);
+    overflow: hidden;
+    color: var(--maroon);
+}
+
+.lt-receipt-header {
+    padding: 1.35rem 1.75rem 0.95rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(67, 6, 21, 0.55);
+}
+
+.lt-receipt-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--maroon);
+}
+
+.lt-receipt-body {
+    padding: 1.65rem 1.75rem 1.75rem;
+}
+
+.lt-receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+}
+
+    .lt-receipt-table th,
+    .lt-receipt-table td {
+        padding: 0.45rem 0;
+        vertical-align: top;
+    }
+
+    .lt-receipt-table th {
+        width: 8.5rem;
+        padding-right: 1rem;
+        font-weight: 700;
+        color: var(--maroon);
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .lt-receipt-table td {
+        color: var(--maroon-dark);
+        font-weight: 400;
+    }
+
+.lt-receipt-notice {
+    display: inline-block;
+    min-width: 62%;
+    max-width: 100%;
+    padding: 0.95rem 1.15rem;
+    border-radius: 0.65rem;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+    .lt-receipt-notice.is-ontime {
+        background: #d1e6dc;
+        border: 1px solid #b5cfc2;
+        color: #1f3329;
+    }
+
+    .lt-receipt-notice.is-overdue {
+        background: #fde8e8;
+        border: 1px solid #f2b8b5;
+        color: #7a1c15;
+    }
+
+.lt-receipt-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.95rem 1.5rem 1.1rem;
+    border-top: 1px solid rgba(67, 6, 21, 0.55);
+}
+
+.lt-receipt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.45rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--maroon);
+    color: var(--white);
+    font: 600 0.9rem var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+    .lt-receipt-btn:hover {
+        background: var(--maroon-dark);
+        color: var(--white);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(67, 6, 21, 0.22);
+    }
