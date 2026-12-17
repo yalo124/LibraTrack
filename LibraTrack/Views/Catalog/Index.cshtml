@@ -1,7 +1,7 @@
 ﻿@model LibraTrack.ViewModels.PagedResult<LibraTrack.Models.Book>
 @{
     ViewData["Title"] = "Catalog";
-    var categories = new[] { "Computer Science", "Mathematics", "Engineering", "Literature", "Research" };
+    var categories = new[] {"Engineering", "Literature"};
 }
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" />
@@ -12,8 +12,6 @@
         <h1>Explore Our Book Collection</h1>
         <p>Discover books, find references, and explore knowledge in one place.</p>
     </div>
-
-    <input type="text" id="bookSearch" class="catalog-search" placeholder="Search by title, author, or subject..." />
 
     <p class="section-title">Browse Categories</p>
     <div class="category-list">
