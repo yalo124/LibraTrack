@@ -48,7 +48,7 @@ public class BorrowReturnController : Controller
         var borrower = await _db.Users.FirstOrDefaultAsync(u => u.SchoolId == schoolId);
         if (borrower == null) return Fail($"No user with ID \"{schoolId}\".");
 
-        // Only Student and Staff/Faculty accounts may borrow
+        // Student, Staff/Faculty, Librarian, and   System Admin accounts may borrow
         bool isFaculty = await _users.IsInRoleAsync(borrower, AppRoles.StaffFaculty);
         bool isStudent = await _users.IsInRoleAsync(borrower, AppRoles.Student);
         bool isLibrarian = await _users.IsInRoleAsync(borrower, AppRoles.Librarian);

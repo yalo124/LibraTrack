@@ -1,7 +1,7 @@
 ﻿@model LibraTrack.ViewModels.PagedResult<LibraTrack.Models.Book>
 @{
     ViewData["Title"] = "Catalog";
-    var categories = new[] {"Engineering", "Literature"};
+    var categories = new[] { "Engineering", "Literature", "Research" };
 }
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" />
@@ -59,36 +59,36 @@
 </div>
 
 <script>
-    const search = document.getElementById('bookSearch');
     const buttons = document.querySelectorAll('.category-btn');
     const viewMore = document.getElementById('viewMore');
+    const noBooks = document.getElementById('noBooks');
     let category = '';
 
     function filterBooks() {
-        const text = search.value.trim().toLowerCase();
         let shown = 0;
-        document.querySelectorAll('.book-item').forEach(book => {
-            const match = (!category || book.dataset.category === category)
-                && book.dataset.search.toLowerCase().includes(text);
-            book.hidden = !match;
+        const books = document.querySelectorAll('.book-item');
+        books.forEach(book => {
+            const match = !category || book.getAttribute('data-category') === category;
+            book.toggleAttribute('hidden', !match);
             if (match) shown++;
         });
-        document.getElementById('noBooks').hidden = shown > 0;
+        if (noBooks) noBooks.hidden = shown > 0;
     }
 
     buttons.forEach(button => button.addEventListener('click', () => {
         buttons.forEach(b => b.classList.remove('active'));
         button.classList.add('active');
-        category = button.dataset.category;
+        category = button.getAttribute('data-category') ?? '';
         filterBooks();
     }));
-    search.addEventListener('input', filterBooks);
 
-    viewMore.addEventListener('click', () => {
-        const extras = document.querySelectorAll('.extra-category');
-        extras.forEach(button => button.hidden = !button.hidden);
-        const open = [...extras].some(button => !button.hidden);
-        viewMore.textContent = open ? 'View Less' : 'View More';
-        viewMore.classList.toggle('open', open);
-    });
+    if (viewMore) {
+        viewMore.addEventListener('click', () => {
+            const extras = document.querySelectorAll('.extra-category');
+            extras.forEach(button => button.toggleAttribute('hidden'));
+            const open = [...extras].some(button => !button.hasAttribute('hidden'));
+            viewMore.textContent = open ? 'View Less' : 'View More';
+            viewMore.classList.toggle('open', open);
+        });
+    }
 </script>
