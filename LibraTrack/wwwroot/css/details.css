@@ -144,3 +144,28 @@
 .details-page .table {
     border-radius: 0.8rem;
 }
+
+@media (max-width: 768px) {
+    .details-page {
+        padding: 1rem;
+        margin-top: 0.5rem;
+        border-radius: 0.8rem;
+    }
+    .details-page h1 { font-size: 2rem; }
+    .details-page h5 { font-size: 1.3rem; }
+
+    .details-page .table { max-width: 100%; }
+    .details-page .table th:first-child,
+    .details-page .table td:first-child { padding-left: 0.8rem; }
+
+    .details-page dt,
+    .details-page dd { width: 100%; }
+    .details-page dd { margin-bottom: 0.6rem; }
+
+    
+    .details-page .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 0.6rem;
+    }
+}

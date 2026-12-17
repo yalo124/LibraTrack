@@ -1,0 +1,105 @@
+/* Manage Catalog: matches the search and details pages */
+.manage-page {
+    --maroon: #430615;
+    --maroon-light: #751b39;
+    --mauve: #b0929a;
+    --gold: #d9a85c;
+    --cream: #fbf6f1;
+    --gradient: linear-gradient(135deg, #2b020d, #430615 50%, #751b39);
+    --shadow: 0 10px 30px rgba(67, 6, 21, 0.12);
+
+    font-family: "Poppins", Arial, sans-serif;
+    color: var(--maroon);
+    background: var(--cream);
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 2rem;
+    border-top: 4px solid var(--gold);
+    border-radius: 1.2rem;
+    box-shadow: var(--shadow);
+}
+
+.manage-page h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: var(--maroon);
+}
+.manage-page h1::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: 0.3rem;
+    background: var(--gold);
+}
+
+.manage-page .btn {
+    border-radius: 3rem;
+    font-weight: 700;
+    padding: 0.4rem 1.2rem;
+    transition: 0.25s;
+}
+.manage-page .btn-primary {
+    background: var(--gradient);
+    border: none;
+    color: #fff;
+}
+.manage-page .btn-outline-secondary,
+.manage-page .btn-outline-primary {
+    border: 2px solid var(--maroon);
+    color: var(--maroon);
+    background: transparent;
+}
+.manage-page .btn-outline-secondary:hover,
+.manage-page .btn-outline-primary:hover {
+    background: var(--maroon);
+    color: #fff;
+}
+.manage-page .btn-outline-danger {
+    border: 2px solid #a32020;
+    color: #a32020;
+    background: transparent;
+}
+.manage-page .btn-outline-danger:hover {
+    background: #a32020;
+    color: #fff;
+}
+.manage-page .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.manage-page .table {
+    --bs-table-striped-bg: #f6ece6;
+    --bs-table-hover-bg: #efdfe3;
+    --bs-table-color: var(--maroon);
+    background: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.manage-page .table thead th {
+    background: var(--maroon);
+    color: #fff;
+    border-bottom: 3px solid var(--gold);
+    padding: 0.8rem;
+}
+.manage-page .table th:first-child,
+.manage-page .table td:first-child { padding-left: 1.5rem; }
+.manage-page .table th:last-child,
+.manage-page .table td:last-child { padding-right: 1.5rem; }
+.manage-page .table td {
+    padding: 0.8rem;
+    vertical-align: middle;
+}
+
+.manage-page .alert {
+    border-radius: 1rem;
+    border-left: 5px solid var(--gold);
+}
+
+@media (max-width: 768px) {
+    .manage-page { padding: 1rem; margin: 0.5rem; }
+    .manage-page h1 { font-size: 2rem; }
+}

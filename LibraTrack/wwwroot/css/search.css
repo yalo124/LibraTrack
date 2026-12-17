@@ -169,3 +169,18 @@
         font-size: 0.8rem;
         opacity: 0.8;
     }
+
+    @media (max-width: 768px) {
+    .search-page {
+        padding: 1rem;
+        margin-top: 0.5rem;
+        border-radius: 0.8rem;
+    }
+    .search-page h1 { font-size: 2rem !important; }
+    .search-page h2 { font-size: 1.3rem !important; }
+    .search-page .table thead th,
+    .search-page .table td {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.75rem;
+    }
+}
