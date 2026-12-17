@@ -138,6 +138,11 @@ public class ReservationsController : Controller
 
     private async Task<string?> CheckEligibilityAsync(string userId, int bookId)
     {
+        if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Librarian))
+        {
+            return "Administrators and librarians cannot reserve books.";
+        }
+
         var active = new[] { ReservationStatus.Pending, ReservationStatus.Approved, ReservationStatus.OnHold };
 
         if (await _context.Reservations.AnyAsync(r => r.UserId == userId && r.BookId == bookId && active.Contains(r.Status)))
