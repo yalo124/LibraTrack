@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using LibraTrack.Data;
 using LibraTrack.Models;
+using LibraTrack.Services;
 
 namespace LibraTrack.Controllers;
 
@@ -14,7 +15,12 @@ public class ReservationsController : Controller
     private const int PickupDays = 1;
 
     private readonly ApplicationDbContext _context;
-    public ReservationsController(ApplicationDbContext context) => _context = context;
+    private readonly ReservationQueue _queue;
+    public ReservationsController(ApplicationDbContext context, ReservationQueue queue)
+    {
+        _context = context;
+        _queue = queue;
+    }
 
     private IActionResult Fail(int bookId, string message)
     {
@@ -156,6 +162,47 @@ public class ReservationsController : Controller
         }
 
         return null;
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cancel(int reservationId)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+        var r = await _context.Reservations
+            .Include(x => x.Book).Include(x => x.Copy)
+            .FirstOrDefaultAsync(x => x.ReservationId == reservationId && x.UserId == userId);
+        if (r == null) return NotFound();
+
+        if (r.Status is not (ReservationStatus.Pending or ReservationStatus.Approved or ReservationStatus.OnHold))
+            return Fail(r.BookId, "This reservation can no longer be cancelled.");
+
+        bool wasWaiting = r.Status == ReservationStatus.Pending;
+        r.Status = ReservationStatus.Cancelled;
+
+        if (wasWaiting)
+        {
+            var behind = await _context.Reservations
+                .Where(x => x.BookId == r.BookId && x.Status == ReservationStatus.Pending && x.ReservedDate > r.ReservedDate)
+                .ToListAsync();
+            foreach (var x in behind) x.QueuePosition--;
+        }
+        else if (r.Copy != null)
+        {
+            await _queue.PassCopyOnAsync(r.Copy);
+        }
+
+        _context.Notifications.Add(new Notification
+        {
+            UserId = userId,
+            Type = Notification_Type.Reservation,
+            Message = $"You cancelled your reservation for \"{r.Book!.Title}\".",
+            CreatedDate = DateTime.Now
+        });
+
+        await _context.SaveChangesAsync();   
+        TempData["Success"] = "Reservation cancelled.";
+        return RedirectToAction("Details", "Catalog", new { id = r.BookId });
     }
 
 }

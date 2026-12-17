@@ -17,7 +17,7 @@ namespace LibraTrack.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -577,8 +577,10 @@ namespace LibraTrack.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasKey("CopyId");
 
@@ -594,7 +596,7 @@ namespace LibraTrack.Migrations
                             BookId = 101,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -603,7 +605,7 @@ namespace LibraTrack.Migrations
                             BookId = 101,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -612,7 +614,7 @@ namespace LibraTrack.Migrations
                             BookId = 102,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -621,7 +623,7 @@ namespace LibraTrack.Migrations
                             BookId = 102,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -630,7 +632,7 @@ namespace LibraTrack.Migrations
                             BookId = 103,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -639,7 +641,7 @@ namespace LibraTrack.Migrations
                             BookId = 103,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -648,7 +650,7 @@ namespace LibraTrack.Migrations
                             BookId = 104,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -657,7 +659,7 @@ namespace LibraTrack.Migrations
                             BookId = 104,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -666,7 +668,7 @@ namespace LibraTrack.Migrations
                             BookId = 105,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -675,7 +677,7 @@ namespace LibraTrack.Migrations
                             BookId = 105,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -684,7 +686,7 @@ namespace LibraTrack.Migrations
                             BookId = 106,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -693,7 +695,7 @@ namespace LibraTrack.Migrations
                             BookId = 106,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -702,7 +704,7 @@ namespace LibraTrack.Migrations
                             BookId = 107,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -711,7 +713,7 @@ namespace LibraTrack.Migrations
                             BookId = 107,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -720,7 +722,7 @@ namespace LibraTrack.Migrations
                             BookId = 108,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -729,7 +731,7 @@ namespace LibraTrack.Migrations
                             BookId = 108,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -738,7 +740,7 @@ namespace LibraTrack.Migrations
                             BookId = 109,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -747,7 +749,7 @@ namespace LibraTrack.Migrations
                             BookId = 109,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -756,7 +758,7 @@ namespace LibraTrack.Migrations
                             BookId = 110,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -765,7 +767,7 @@ namespace LibraTrack.Migrations
                             BookId = 110,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -774,7 +776,7 @@ namespace LibraTrack.Migrations
                             BookId = 111,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -783,7 +785,7 @@ namespace LibraTrack.Migrations
                             BookId = 111,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -792,7 +794,7 @@ namespace LibraTrack.Migrations
                             BookId = 112,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -801,7 +803,7 @@ namespace LibraTrack.Migrations
                             BookId = 112,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -810,7 +812,7 @@ namespace LibraTrack.Migrations
                             BookId = 113,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -819,7 +821,7 @@ namespace LibraTrack.Migrations
                             BookId = 113,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -828,7 +830,7 @@ namespace LibraTrack.Migrations
                             BookId = 114,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -837,7 +839,7 @@ namespace LibraTrack.Migrations
                             BookId = 114,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -846,7 +848,7 @@ namespace LibraTrack.Migrations
                             BookId = 115,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -855,7 +857,7 @@ namespace LibraTrack.Migrations
                             BookId = 115,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -864,7 +866,7 @@ namespace LibraTrack.Migrations
                             BookId = 116,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -873,7 +875,7 @@ namespace LibraTrack.Migrations
                             BookId = 116,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -882,7 +884,7 @@ namespace LibraTrack.Migrations
                             BookId = 117,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -891,7 +893,7 @@ namespace LibraTrack.Migrations
                             BookId = 117,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -900,7 +902,7 @@ namespace LibraTrack.Migrations
                             BookId = 118,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -909,7 +911,7 @@ namespace LibraTrack.Migrations
                             BookId = 118,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -918,7 +920,7 @@ namespace LibraTrack.Migrations
                             BookId = 119,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -927,7 +929,7 @@ namespace LibraTrack.Migrations
                             BookId = 119,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -936,7 +938,7 @@ namespace LibraTrack.Migrations
                             BookId = 120,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -945,7 +947,7 @@ namespace LibraTrack.Migrations
                             BookId = 120,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -954,7 +956,7 @@ namespace LibraTrack.Migrations
                             BookId = 121,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -963,7 +965,7 @@ namespace LibraTrack.Migrations
                             BookId = 121,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -972,7 +974,7 @@ namespace LibraTrack.Migrations
                             BookId = 122,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -981,7 +983,7 @@ namespace LibraTrack.Migrations
                             BookId = 122,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -990,7 +992,7 @@ namespace LibraTrack.Migrations
                             BookId = 123,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -999,7 +1001,7 @@ namespace LibraTrack.Migrations
                             BookId = 123,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1008,7 +1010,7 @@ namespace LibraTrack.Migrations
                             BookId = 124,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1017,7 +1019,7 @@ namespace LibraTrack.Migrations
                             BookId = 124,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1026,7 +1028,7 @@ namespace LibraTrack.Migrations
                             BookId = 125,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1035,7 +1037,7 @@ namespace LibraTrack.Migrations
                             BookId = 125,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1044,7 +1046,7 @@ namespace LibraTrack.Migrations
                             BookId = 126,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1053,7 +1055,7 @@ namespace LibraTrack.Migrations
                             BookId = 126,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1062,7 +1064,7 @@ namespace LibraTrack.Migrations
                             BookId = 127,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1071,7 +1073,7 @@ namespace LibraTrack.Migrations
                             BookId = 127,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1080,7 +1082,7 @@ namespace LibraTrack.Migrations
                             BookId = 128,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1089,7 +1091,7 @@ namespace LibraTrack.Migrations
                             BookId = 128,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1098,7 +1100,7 @@ namespace LibraTrack.Migrations
                             BookId = 129,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1107,7 +1109,7 @@ namespace LibraTrack.Migrations
                             BookId = 129,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1116,7 +1118,7 @@ namespace LibraTrack.Migrations
                             BookId = 130,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         },
                         new
                         {
@@ -1125,7 +1127,7 @@ namespace LibraTrack.Migrations
                             BookId = 130,
                             Branch = "Main",
                             IsDeleted = false,
-                            Status = 0
+                            Status = "Available"
                         });
                 });
 
@@ -1229,8 +1231,10 @@ namespace LibraTrack.Migrations
                         .HasMaxLength(600)
                         .HasColumnType("nvarchar(600)");
 
-                    b.Property<int>("Type")
-                        .HasColumnType("int");
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -1268,8 +1272,10 @@ namespace LibraTrack.Migrations
                     b.Property<DateTime>("ReservedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("UserId")
                         .IsRequired()

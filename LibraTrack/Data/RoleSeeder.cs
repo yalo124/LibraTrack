@@ -32,5 +32,6 @@ public class RoleSeeder
         await CreateUserAsync(userManager, "adrian_librarian@library.text", "2026-0002", "Librarian", "AdrianLibrarian123", AppRoles.Librarian);
         await CreateUserAsync(userManager, "student_acc@student.text", "2026-0003", "Student", "TestStudent123", AppRoles.Student);
         await CreateUserAsync(userManager, "student2_acc@student.text", "2026-0004", "Student2", "TestStudent(2)123", AppRoles.Student);
+        await CreateUserAsync(userManager, "faculty1_acc@student.text", "2026-0005", "faculty", "TestFaculty123", AppRoles.StaffFaculty);
     }
 }
