@@ -1,0 +1,108 @@
+.copies-page {
+    --maroon: #430615;
+    --maroon-light: #751b39;
+    --gold: #d9a85c;
+    --cream: #fbf6f1;
+    --gradient: linear-gradient(135deg, #2b020d, #430615 50%, #751b39);
+    --shadow: 0 6px 20px rgba(67, 6, 21, 0.08);
+
+    font-family: "Poppins", Arial, sans-serif;
+    color: var(--maroon);
+    max-width: 1100px;
+    margin: 1.5rem auto 3rem;
+    padding: 2rem;
+    background: #fff;
+    border-top: 4px solid var(--gold);
+    border-radius: 1.2rem;
+    box-shadow: var(--shadow);
+}
+
+body.lt-body:has(.copies-page) { background: var(--cream); }
+
+.copies-page h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--maroon);
+}
+.copies-page h1::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: 0.4rem;
+    background: var(--gold);
+}
+.copies-page .text-muted { color: #8a6772 !important; }
+
+.copies-page .form-control {
+    border: 2px solid #e3d3d7;
+    border-radius: 0.8rem;
+    padding: 0.6rem 1rem;
+    background: #fbf7f8;
+    color: var(--maroon);
+}
+.copies-page .form-control:focus {
+    background: #fff;
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 4px rgba(217, 168, 92, 0.35);
+}
+
+.copies-page .btn {
+    border-radius: 3rem;
+    font-weight: 700;
+}
+.copies-page .btn-primary {
+    background: var(--gradient);
+    border: none;
+    color: #fff;
+}
+.copies-page .btn-primary:hover { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2); }
+.copies-page .btn-secondary {
+    background: transparent;
+    border: 2px solid var(--maroon);
+    color: var(--maroon);
+}
+.copies-page .btn-secondary:hover {
+    background: var(--maroon);
+    color: #fff;
+}
+.copies-page .btn-outline-danger {
+    border: 2px solid #a32020;
+    color: #a32020;
+    background: transparent;
+}
+.copies-page .btn-outline-danger:hover {
+    background: #a32020;
+    color: #fff;
+}
+
+.copies-page .table {
+    --bs-table-striped-bg: #f6ece6;
+    --bs-table-hover-bg: #efdfe3;
+    --bs-table-color: var(--maroon);
+    background: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.copies-page .table thead th {
+    background: var(--maroon);
+    color: #fff;
+    border-bottom: 3px solid var(--gold);
+    padding: 0.8rem;
+}
+.copies-page .table td { padding: 0.8rem; vertical-align: middle; }
+.copies-page .table th:first-child,
+.copies-page .table td:first-child { padding-left: 1.5rem; }
+.copies-page .table th:last-child,
+.copies-page .table td:last-child { padding-right: 1.5rem; }
+
+.copies-page .alert {
+    border-radius: 1rem;
+    border-left: 5px solid var(--gold);
+}
+
+@media (max-width: 768px) {
+    .copies-page { margin: 0.5rem; padding: 1.2rem; }
+    .copies-page h1 { font-size: 1.4rem; }
+}

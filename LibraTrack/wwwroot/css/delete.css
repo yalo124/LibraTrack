@@ -1,0 +1,71 @@
+.delete-page {
+    --maroon: #430615;
+    --gold: #d9a85c;
+    --cream: #fbf6f1;
+    --shadow: 0 6px 20px rgba(67, 6, 21, 0.08);
+
+    font-family: "Poppins", Arial, sans-serif;
+    color: var(--maroon);
+    max-width: 700px;
+    margin: 2rem auto 3rem;
+    padding: 2rem;
+    background: #fff;
+    border-top: 4px solid #a32020;
+    border-radius: 1.2rem;
+    box-shadow: var(--shadow);
+}
+
+body.lt-body:has(.delete-page) { background: var(--cream); }
+
+.delete-page h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--maroon);
+    margin-bottom: 1.5rem;
+}
+.delete-page h1::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: 0.4rem;
+    background: var(--gold);
+}
+
+.delete-page .alert {
+    background: #fdf3f3;
+    border: 1.5px solid #e8c4c4;
+    border-left: 5px solid #a32020;
+    border-radius: 1rem;
+    color: var(--maroon);
+    padding: 1.2rem 1.4rem;
+}
+
+.delete-page .btn {
+    border-radius: 3rem;
+    font-weight: 700;
+    padding: 0.55rem 1.8rem;
+}
+.delete-page .btn-danger {
+    background: #a32020;
+    border: none;
+    color: #fff;
+}
+.delete-page .btn-danger:hover {
+    background: #7f1818;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+.delete-page .btn-secondary {
+    background: transparent;
+    border: 2px solid var(--maroon);
+    color: var(--maroon);
+}
+.delete-page .btn-secondary:hover {
+    background: var(--maroon);
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .delete-page { margin: 0.5rem; padding: 1.2rem; }
+    .delete-page h1 { font-size: 1.4rem; }
+}
