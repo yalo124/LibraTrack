@@ -54,7 +54,7 @@ public class BorrowReturnController : Controller
         bool isLibrarian = await _users.IsInRoleAsync(borrower, AppRoles.Librarian);
         bool isAdmin = await _users.IsInRoleAsync(borrower, AppRoles.Admin);
 
-        if (!isFaculty && !isStudent && !isAdmin && isLibrarian)
+        if (isAdmin || isLibrarian || (!isFaculty && !isStudent))
             return Fail("This account is not allowed to borrow books.");
 
         // If an account somehow has both roles, the more generous faculty rules apply
