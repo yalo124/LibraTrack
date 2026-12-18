@@ -5,7 +5,7 @@
 <ul class="lt-auth-links">
     @if (SignInManager.IsSignedIn(User))
     {
-        @if (User.IsInRole("Student") || User.IsInRole("Staff/Faculty"))
+        @if (User.IsInRole("Student") || User.IsInRole("Staff / Faculty"))
         {
             <li class="lt-bell-item">
                 @await Component.InvokeAsync("NotificationBell")
