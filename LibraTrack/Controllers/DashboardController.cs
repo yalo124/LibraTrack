@@ -44,6 +44,7 @@ public class DashboardController : Controller
                 BorrowerName = r.User!.FullName,
                 SchoolId = r.User.SchoolId,
                 BookTitle = r.Book!.Title,
+                Barcode = r.Copy.Barcode,
                 Branch = r.Copy != null ? r.Copy.Branch: null,
                 ExpiryDate = r.ExpiryDate
             })

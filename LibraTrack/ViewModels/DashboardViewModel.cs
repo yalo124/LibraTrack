@@ -27,6 +27,7 @@ public class PickupRow
     public string BorrowerName { get; set; } = "";
     public string SchoolId { get; set; } = "";
     public string BookTitle { get; set; } = "";
+    public string Barcode { get; set; } = "";
     public string? Branch { get; set; } = "";
     public DateTime? ExpiryDate { get; set; }
 }
