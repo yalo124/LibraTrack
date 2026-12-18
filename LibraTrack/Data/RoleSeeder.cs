@@ -28,10 +28,14 @@ public class RoleSeeder
                 await roleManager.CreateAsync(new IdentityRole(role));
             }
         }
-        await CreateUserAsync(userManager, "neil_admin@library.text", "2026-0001", "System Admin", "NeilAdmin123", AppRoles.Admin);
-        await CreateUserAsync(userManager, "adrian_librarian@library.text", "2026-0002", "Librarian", "AdrianLibrarian123", AppRoles.Librarian);
-        await CreateUserAsync(userManager, "student_acc@student.text", "2026-0003", "Student", "TestStudent123", AppRoles.Student);
-        await CreateUserAsync(userManager, "student2_acc@student.text", "2026-0004", "Student2", "TestStudent(2)123", AppRoles.Student);
-        await CreateUserAsync(userManager, "faculty1_acc@student.text", "2026-0005", "faculty", "TestFaculty123", AppRoles.StaffFaculty);
+        await CreateUserAsync(userManager, "Neil_admin@library.text", "2026-0001", "Neil Quiambao", "NeilAdmin123", AppRoles.Admin);
+        await CreateUserAsync(userManager, "Adrian_librarian@library.text", "2026-0002", "Adrian Concepcion", "AdrianLibrarian123", AppRoles.Librarian);
+        await CreateUserAsync(userManager, "Natalie_librarian@library.text", "2026-0003", "Natalie Regodos", "NatalieLibrarian1234", AppRoles.Librarian);
+        await CreateUserAsync(userManager, "Rachelle_admin@library.text", "2026-0004", "Rachelle Jaminal", "RachelleAdmin123", AppRoles.Admin);
+
+        await CreateUserAsync(userManager, "Neil_student@library.text", "2026-0005", "Neil Quiambao", "NeilStudent123", AppRoles.Student);
+        await CreateUserAsync(userManager, "Adrian_student@library.text", "2026-0006", "Adrian Concepcion", "AdrianStudent123", AppRoles.Student);
+        await CreateUserAsync(userManager, "Natalie_faculty@library.text", "2026-0007", "Natalie Regodos", "NatalieFaculty1234", AppRoles.StaffFaculty);
+        await CreateUserAsync(userManager, "Rachelle_staff@library.text", "2026-0008", "Rachelle Jaminal", "RachelleStaff123", AppRoles.StaffFaculty);
     }
 }
