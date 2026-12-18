@@ -12,17 +12,20 @@ namespace LibraTrack.Controllers;
 public class CatalogController : Controller
 {
     private readonly ApplicationDbContext _db;
-    private const int PageSize = 5;   // books per page, temporarily set to 1 for testing due to low current low number of books in the DB
+    private const int PageSize = 30;   // books per page
 
     public CatalogController(ApplicationDbContext db) => _db = db;
 
-    public async Task<IActionResult> Index(int page = 1)
+    public async Task<IActionResult> Index(int? categoryId, int page = 1)
     {
         if (page < 1) page = 1;
 
         var books = _db.Books.AsNoTracking().Where(b => !b.IsDeleted);
 
-        var total = await books.CountAsync();
+        if (categoryId != null)
+            books = books.Where(b => b.CategoryId == categoryId);
+
+        var total = await books.CountAsync();   // now counts only the chosen category
 
         var items = await books
             .Include(b => b.Category)
@@ -32,12 +35,17 @@ public class CatalogController : Controller
             .Take(PageSize)
             .ToListAsync();
 
+        var categories = await _db.Categories.AsNoTracking()
+            .OrderBy(c => c.Name).ToListAsync();
+
         return View(new PagedResult<Book>
         {
             Items = items,
             Page = page,
             PageSize = PageSize,
-            TotalItems = total
+            TotalItems = total,
+            CategoryId = categoryId,
+            Categories = categories
         });
     }
 

@@ -78,7 +78,9 @@ public class RegisterModel : PageModel
 
         [Required, StringLength(150)]
         [Display(Name = "Full Name")] public string Full_Name { get; set; } = "";
-        [Display(Name = "Student / Staff ID")] public string? School_Id { get; set; }
+
+        [Required]
+        [Display(Name = "Student / Staff ID")] public string School_Id { get; set; } = "";
 
         [Required]
         [Display(Name = "I am a")]

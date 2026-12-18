@@ -1,8 +1,82 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="lt-home">
+    <section class="lt-page-title" id="home">
+        <h1>LibraTrack: A Library Book Borrowing and Reservation System</h1>
+    </section>
+
+    <section class="lt-about-section" id="about">
+        <div class="lt-about-content">
+            <h2>ABOUT US</h2>
+            <p>Welcome to LibraTrack, a digital library management platform designed to make borrowing, reserving, and returning books easier and more convenient for students.</p>
+            <p>LibraTrack provides students with an accessible way to explore the library's collection without the need for unnecessary physical visits or long waiting times.</p>
+            <p>Through our system, users can browse available books, check their borrowing status, reserve titles, and manage their library transactions in one convenient platform.</p>
+            <p>We believe that access to knowledge should be simple, organized, and accessible to everyone. With LibraTrack, we aim to bridge traditional library services with modern technology, creating a more efficient and student-friendly library experience.</p>
+            <p class="lt-tagline">LibraTrack — Track Your Books, Discover Knowledge.</p>
+        </div>
+    </section>
+
+    <section class="lt-info-section" id="explore">
+        <img class="lt-watermark" src="~/images/logo.jpeg" alt="" aria-hidden="true" />
+
+        <div class="lt-mission-vision">
+            <article id="mission">
+                
+                <h3>Our Mission</h3>
+                <p>To simplify library transactions by providing an accessible and efficient digital platform for book borrowing, reservations, and returns.</p>
+            </article>
+            <article id="vision">
+                <h3>Our Vision</h3>
+                <p>To create a smarter, more connected library environment where students can access information and learning resources with ease.</p>
+            </article>
+        </div>
+
+        <div class="lt-features" id="services">
+            <h2>What you can do?</h2>
+            <p class="lt-features-intro">Everything you need for your library, in one place.</p>
+            <div class="lt-feature-grid">
+                <a class="lt-feature-card" asp-controller="Catalog" asp-action="Index">
+                    <span class="lt-feature-icon" aria-hidden="true">📚</span>
+                    <h3>Browse Books</h3>
+                    <p>Discover and explore the library's collection of academic books and learning materials.</p>
+                </a>
+                <a class="lt-feature-card" asp-controller="Search" asp-action="Index">
+                    <span class="lt-feature-icon" aria-hidden="true">🔖</span>
+                    <h3>Reserve Books</h3>
+                    <p>Reserve available titles ahead of time for a more convenient library experience.</p>
+                </a>
+                <a class="lt-feature-card" asp-area="Identity" asp-page="/Account/Manage/Index">
+                    <span class="lt-feature-icon" aria-hidden="true">🔄</span>
+                    <h3>Borrow &amp; Return</h3>
+                    <p>Keep track of your borrowed books and stay informed about your transactions.</p>
+                </a>
+                <a class="lt-feature-card" asp-area="Identity" asp-page="/Account/Manage/Index">
+                    <span class="lt-feature-icon" aria-hidden="true">📊</span>
+                    <h3>Track Transactions</h3>
+                    <p>Monitor your reservations, borrowing history, and book return status.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="lt-get-started" id="account">
+        <h2>Get Started with LIBRATRACK</h2>
+        <div class="lt-account-buttons">
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <a class="lt-btn lt-btn-light" asp-controller="Catalog" asp-action="Index">BROWSE CATALOG</a>
+                <a class="lt-btn lt-btn-light" asp-area="Identity" asp-page="/Account/Manage/Index">MY ACCOUNT</a>
+            }
+            else
+            {
+                <a class="lt-btn lt-btn-light" asp-area="Identity" asp-page="/Account/Login">LOG IN</a>
+                <a class="lt-btn lt-btn-light" asp-area="Identity" asp-page="/Account/Register">SIGN UP</a>
+            }
+        </div>
+        <img class="lt-footer-logo" src="~/images/logo(white).jpeg" alt="LibraTrack logo" />
+    </section>
 </div>

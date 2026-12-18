@@ -1,4 +1,6 @@
-﻿namespace LibraTrack.ViewModels;
+﻿using LibraTrack.Models;
+
+namespace LibraTrack.ViewModels;
 
 public class PagedResult<T>
 {
@@ -10,4 +12,7 @@ public class PagedResult<T>
     public int TotalPages => (int)Math.Ceiling(TotalItems / (double)PageSize);
     public bool HasPrevious => Page > 1;
     public bool HasNext => Page < TotalPages;
+
+    public int? CategoryId { get; set; }
+    public List<Category> Categories { get; set; } = new();
 }

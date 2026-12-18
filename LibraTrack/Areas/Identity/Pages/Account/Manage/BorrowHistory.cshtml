@@ -1,0 +1,121 @@
+﻿@page
+@using LibraTrack.Models
+@using LibraTrack.ViewModels
+@model BorrowHistoryModel
+@{
+    ViewData["Title"] = "Borrow History";
+    ViewData["ActivePage"] = ManageNavPages.BorrowHistory;
+    bool filtered = Model.Status != HistoryStatus.All || Model.From.HasValue || Model.To.HasValue;
+}
+
+<div class="lt-manage-header">
+    <h1>@ViewData["Title"]</h1>
+    <p>Here's an overview of your past and current borrowing activities.</p>
+</div>
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+<!-- Mauve Filter Card -->
+<div class="lt-manage-mauve-card">
+    <form method="get" class="lt-history-filter-grid">
+        <div>
+            <label asp-for="Status" class="lt-manage-label lt-label-light">Status</label>
+            <select asp-for="Status" asp-items="Html.GetEnumSelectList<HistoryStatus>()" class="lt-field"></select>
+        </div>
+        <div>
+            <label asp-for="From" class="lt-manage-label lt-label-light">From</label>
+            <input asp-for="From" type="date" class="lt-field" />
+        </div>
+        <div>
+            <label asp-for="To" class="lt-manage-label lt-label-light">To</label>
+            <input asp-for="To" type="date" class="lt-field" />
+        </div>
+        <div class="lt-history-filter-actions">
+            <button type="submit" class="lt-manage-btn-primary">Filter</button>
+            <a asp-page="./BorrowHistory" class="lt-manage-btn-outline">Reset</a>
+        </div>
+    </form>
+</div>
+
+<h2 class="lt-manage-section-title">Borrowing Records</h2>
+
+@if (Model.History.TotalItems == 0)
+{
+    <div class="lt-manage-empty-box">
+        @(filtered ? "No records match your filters." : "Empty")
+    </div>
+}
+else
+{
+    <div class="lt-manage-table-card">
+        <div class="table-responsive">
+            <table class="table lt-history-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Borrowed</th>
+                        <th>Due</th>
+                        <th>Returned</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.History.Items)
+                    {
+                        var badgeClass = r.Status == "Overdue"
+                            ? "is-overdue"
+                            : r.Status == "Active"
+                                ? "is-active"
+                                : "is-returned";
+
+                        <tr class="@(r.Status == "Overdue" ? "is-overdue-row" : "")">
+                            <td>
+                                <span class="lt-book-title">@r.BookTitle</span>
+                                <small class="lt-book-barcode d-block">@r.Barcode</small>
+                            </td>
+                            <td>@r.BorrowDate.ToString("MMM d, yyyy")</td>
+                            <td>@r.DueDate.ToString("MMM d, yyyy")</td>
+                            <td>@(r.ReturnDate?.ToString("MMM d, yyyy") ?? "—")</td>
+                            <td>
+                                <span class="lt-status-pill @badgeClass">@r.Status</span>
+                                @if (r.Status == "Overdue")
+                                {
+                                    <small class="lt-overdue-note d-block">@r.DaysOverdue day(s) late</small>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <nav aria-label="Borrow history pagination" class="lt-manage-pagination-wrap">
+        <ul class="lt-manage-pagination">
+            <li class="@(Model.History.HasPrevious ? "" : "is-disabled")">
+                <a asp-page="./BorrowHistory"
+                   asp-route-PageNumber="@(Model.History.Page - 1)"
+                   asp-route-Status="@Model.Status"
+                   asp-route-From="@Model.From?.ToString("yyyy-MM-dd")"
+                   asp-route-To="@Model.To?.ToString("yyyy-MM-dd")">Previous</a>
+            </li>
+            <li class="lt-page-indicator">
+                Page @Model.History.Page of @Model.History.TotalPages
+            </li>
+            <li class="@(Model.History.HasNext ? "" : "is-disabled")">
+                <a asp-page="./BorrowHistory"
+                   asp-route-PageNumber="@(Model.History.Page + 1)"
+                   asp-route-Status="@Model.Status"
+                   asp-route-From="@Model.From?.ToString("yyyy-MM-dd")"
+                   asp-route-To="@Model.To?.ToString("yyyy-MM-dd")">Next</a>
+            </li>
+        </ul>
+    </nav>
+}
+
+<div class="lt-quick-access">
+    <h2 class="lt-manage-section-title">Quick Access</h2>
+    <a asp-area="" asp-controller="Catalog" asp-action="Index" class="lt-quick-btn">
+        + Browse Books
+    </a>
+</div>

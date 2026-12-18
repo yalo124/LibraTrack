@@ -19,7 +19,7 @@ public class SearchController : Controller
     {
         var query = _context.Books.Include(b => b.Category).Where(b => !b.IsDeleted);
 
-        if(!string.IsNullOrWhiteSpace(keyword))
+        if (!string.IsNullOrWhiteSpace(keyword))
         {
             keyword = keyword.Trim();
             query = query.Where(b => b.Title.Contains(keyword) || b.Author.Contains(keyword) || b.ISBN.Contains(keyword));
@@ -48,8 +48,20 @@ public class SearchController : Controller
             TotalResults = total
         };
 
+        ViewBag.RandomBooks = await _context.Books.AsNoTracking()
+            .Where(b => !b.IsDeleted)
+            .Include(b => b.Category)
+            .OrderBy(b => Guid.NewGuid())
+            .Take(4)
+            .ToListAsync();
+
+        ViewBag.AllTitles = await _context.Books.AsNoTracking()
+            .Where(b => !b.IsDeleted)
+            .OrderBy(b => b.Title)
+            .Select(b => b.Title)
+            .ToListAsync();
+
         return View(vm);
     }
 
 }
-

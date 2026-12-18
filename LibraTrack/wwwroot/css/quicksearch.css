@@ -1,0 +1,98 @@
+.quick-page {
+    --maroon: #430615;
+    --maroon-light: #751b39;
+    --mauve: #b0929a;
+    --gold: #d9a85c;
+    --cream: #fbf6f1;
+    --gradient: linear-gradient(135deg, #2b020d, #430615 50%, #751b39);
+    --shadow: 0 10px 30px rgba(67, 6, 21, 0.12);
+
+    font-family: "Poppins", Arial, sans-serif;
+    color: var(--maroon);
+    background: var(--cream);
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 2rem;
+    border-top: 4px solid var(--gold);
+    border-radius: 1.2rem;
+    box-shadow: var(--shadow);
+}
+
+.quick-page h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: var(--maroon);
+}
+.quick-page h1::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: 0.3rem;
+    background: var(--gold);
+}
+.quick-page h2,
+.quick-page h3,
+.quick-page h5 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--maroon);
+}
+
+.quick-page .form-control {
+    border: 2px solid #e3d3d7;
+    border-radius: 3rem;
+    padding-left: 1.1rem;
+    color: var(--maroon);
+}
+.quick-page .form-control:focus {
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 4px rgba(217, 168, 92, 0.35);
+}
+
+.quick-page .btn {
+    border-radius: 3rem;
+    font-weight: 700;
+}
+.quick-page .btn-primary {
+    background: var(--gradient);
+    border: none;
+    color: #fff;
+}
+.quick-page .btn-primary:hover { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2); }
+
+.quick-page .table {
+    --bs-table-striped-bg: #f6ece6;
+    --bs-table-hover-bg: #efdfe3;
+    --bs-table-color: var(--maroon);
+    background: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.quick-page .table thead th {
+    background: var(--maroon);
+    color: #fff;
+    border-bottom: 3px solid var(--gold);
+    padding: 0.8rem;
+}
+.quick-page .table td { padding: 0.8rem; vertical-align: middle; }
+.quick-page .table th:first-child,
+.quick-page .table td:first-child { padding-left: 1.5rem; }
+.quick-page .table th:last-child,
+.quick-page .table td:last-child { padding-right: 1.5rem; }
+
+.quick-page .alert-info {
+    background: #fff;
+    border: 1.5px solid var(--maroon);
+    border-left: 5px solid var(--gold);
+    color: var(--maroon);
+    border-radius: 1rem;
+}
+
+@media (max-width: 768px) {
+    .quick-page { padding: 1rem; margin: 0.5rem; }
+    .quick-page h1 { font-size: 2rem; }
+}

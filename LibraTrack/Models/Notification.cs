@@ -20,4 +20,7 @@ public class Notification
 
     public string UserId { get; set; } = "";
     public ApplicationUser? User { get; set; }
+
+    public int? BorrowingId { get; set; }
+    public Borrowing? Borrowing { get; set; }
 }

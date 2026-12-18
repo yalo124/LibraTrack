@@ -1,0 +1,107 @@
+﻿@model List<LibraTrack.Models.Notification>
+@{
+    ViewData["Title"] = "Reminders";
+    var newIds = (ViewBag.NewIds as HashSet<int>) ?? new HashSet<int>();
+
+    var overdueCount = Model.Count(n => n.Type == LibraTrack.Models.Notification_Type.Overdue);
+    var reminderCount = Model.Count(n => n.Type == LibraTrack.Models.Notification_Type.Reminder);
+    var reservationCount = Model.Count(n => n.Type == LibraTrack.Models.Notification_Type.Reservation);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/reminders.css" asp-append-version="true" />
+}
+
+<div class="container py-4">
+    
+    
+        <div class="reminders-header">
+            <div>
+                <h1>Reminders</h1>
+
+            </div>
+
+            @if (Model.Any())
+            {
+                <div class="reminders-summary">
+                    <span class="rem-stat-pill">@Model.Count Total</span>
+                    @if (newIds.Count > 0)
+                    {
+                        <span class="rem-stat-pill is-new">@newIds.Count New</span>
+                    }
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="reminders-empty">
+                <h2>All Caught Up!</h2>
+                <p>You have no notifications right now. Due-date reminders, overdue notices, and reservation updates will appear here.</p>
+            </div>
+        }
+        else
+        {
+            <div class="reminders-filters" role="tablist" aria-label="Filter notifications">
+                <button type="button" class="rem-tab is-active" data-type="all">All (@Model.Count)</button>
+                <button type="button" class="rem-tab" data-type="overdue">Overdue (@overdueCount)</button>
+                <button type="button" class="rem-tab" data-type="reminder">Due Soon (@reminderCount)</button>
+                <button type="button" class="rem-tab" data-type="reservation">Reservation (@reservationCount)</button>
+            </div>
+
+            <div class="reminders-list">
+                @foreach (var n in Model)
+                {
+                    var isOverdue = n.Type == LibraTrack.Models.Notification_Type.Overdue;
+                    var isReminder = n.Type == LibraTrack.Models.Notification_Type.Reminder;
+                    var isNew = newIds.Contains(n.NotificationId);
+
+                    var typeKey = isOverdue ? "overdue" : isReminder ? "reminder" : "reservation";
+                    var typeLabel = isOverdue ? "Overdue" : isReminder ? "Due Soon" : "Reservation";
+                    
+
+                    <article class="reminder-card is-@typeKey @(isNew ? "is-new-card" : "")" data-type="@typeKey">
+                        
+
+                        <div class="reminder-content">
+                            <div class="reminder-meta">
+                                <span class="rem-badge is-@typeKey">@typeLabel</span>
+                                @if (isNew)
+                                {
+                                    <span class="rem-badge is-new">New</span>
+                                }
+                                <time class="reminder-time" datetime="@n.CreatedDate.ToString("o")">
+                                    @n.CreatedDate.ToString("MMM d, h:mm tt")
+                                </time>
+                            </div>
+                            <p class="reminder-message">@n.Message</p>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const tabs = document.querySelectorAll('.reminders-filters .rem-tab');
+            const cards = document.querySelectorAll('.reminders-list .reminder-card');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const selected = tab.dataset.type;
+                    tabs.forEach(t => t.classList.remove('is-active'));
+                    tab.classList.add('is-active');
+
+                    cards.forEach(card => {
+                        card.style.display = (selected === 'all' || card.dataset.type === selected)
+                            ? ''
+                            : 'none';
+                    });
+                });
+            });
+        })();
+    </script>
+}
