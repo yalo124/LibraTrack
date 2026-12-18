@@ -124,13 +124,13 @@ public class BorrowReturnController : Controller
             .FirstOrDefaultAsync(b => b.Copy!.Barcode == barcode && b.ReturnDate == null);
         if (borrowing == null) return Fail("This copy is not currently borrowed.");
 
-    
+
         borrowing.ReturnDate = DateTime.Now;
         await _queue.PassCopyOnAsync(borrowing.Copy!);   // Available, or OnHold + notification for the next user
 
         if (borrowing.Copy!.Status == CopyStatus.Reserved)
             TempData["Info"] = "A reservation was waiting. The copy is now on hold for the next user.";
-        
+
 
         try
         {

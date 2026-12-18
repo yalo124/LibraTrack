@@ -42,7 +42,7 @@ public class ReservationsController : Controller
         var error = await CheckEligibilityAsync(userId, bookId);
         if (error != null) { return Fail(bookId, error); }
 
-        if(await _context.Reservations.AnyAsync(r => r.BookId == bookId && r.Status == ReservationStatus.Pending))
+        if (await _context.Reservations.AnyAsync(r => r.BookId == bookId && r.Status == ReservationStatus.Pending))
         {
             return Fail(bookId, "Other people are already waiting for this book. Please join the waitlist");
         }
@@ -75,8 +75,11 @@ public class ReservationsController : Controller
             CreatedDate = DateTime.Now
         });
 
-        try { await _context.SaveChangesAsync(); 
-        } catch (DbUpdateConcurrencyException)
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
         {
             return Fail(bookId, "Someone just reserved the last copy. Please try again");
         }
@@ -106,7 +109,7 @@ public class ReservationsController : Controller
         }
 
         bool userWaiting = await _context.Reservations.AnyAsync(r => r.BookId == bookId && r.Status == ReservationStatus.Pending);
-        if(!userWaiting && copies.Any(c => c.Status == CopyStatus.Available))
+        if (!userWaiting && copies.Any(c => c.Status == CopyStatus.Available))
         {
             return Fail(bookId, "A copy is available right now.");
         }
@@ -161,7 +164,7 @@ public class ReservationsController : Controller
             return "You have an overdue book. Please return it before reserving"; // check overdue book of user
         }
 
-        if(await _context.Reservations.CountAsync(r => r.UserId == userId && active.Contains(r.Status))>= MaxActiveReservation)
+        if (await _context.Reservations.CountAsync(r => r.UserId == userId && active.Contains(r.Status)) >= MaxActiveReservation)
         {
             return $"You can only have {MaxActiveReservation} active reservations.";
         }
@@ -205,7 +208,7 @@ public class ReservationsController : Controller
             CreatedDate = DateTime.Now
         });
 
-        await _context.SaveChangesAsync();   
+        await _context.SaveChangesAsync();
         TempData["Success"] = "Reservation cancelled.";
         return RedirectToAction("Details", "Catalog", new { id = r.BookId });
     }
