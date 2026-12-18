@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="LibraTrack.Tests/LibraTrack.Tests.csproj" />
   <Project Path="LibraTrack/LibraTrack.csproj" />
 </Solution>
