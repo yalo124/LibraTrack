@@ -66,6 +66,15 @@ public class BorrowReturnController : Controller
             .FirstOrDefaultAsync(c => c.Barcode == barcode && !c.IsDeleted);
         if (copy == null) return Fail($"No copy with barcode \"{barcode}\".");
 
+        bool reservedDifferentCopy = await _db.Reservations.AnyAsync(r =>
+            r.UserId == borrower.Id && r.BookId == copy.BookId && r.CopyId != copy.CopyId &&
+            (r.Status == ReservationStatus.Approved || r.Status == ReservationStatus.OnHold));
+        if (reservedDifferentCopy)
+        {
+            TempData["Warning"] = "The borrower already reserved a different copy of this book.";
+            return RedirectToAction(nameof(Index));
+        }
+
         // 3) Borrow limit and overdue check
         var active = _db.Borrowings.Where(b => b.UserId == borrower.Id && b.ReturnDate == null);
         if (await active.CountAsync() >= maxBorrowings)
